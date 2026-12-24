@@ -248,7 +248,7 @@ export function CharacterStage() {
           },
         });
 
-        // Initial check in case page loads mid-scroll (e.g. #contact hash or browser restore)
+        // Initial check in case page loads mid-scroll or reverse-scrolls to top
         const syncInitialVisibility = () => {
           const proj = document.getElementById("projects");
           if (!proj) return;
@@ -257,6 +257,9 @@ export function CharacterStage() {
             gsap.set(root, { autoAlpha: 0 });
           } else {
             gsap.set(root, { autoAlpha: 1 });
+            if (window.scrollY <= 30) {
+              gsap.set(scrollLayer, { opacity: 1, x: "0vw", y: "0vh", scale: 1 });
+            }
           }
         };
         syncInitialVisibility();
@@ -269,54 +272,69 @@ export function CharacterStage() {
           window.removeEventListener("scroll", syncInitialVisibility);
         };
 
-        // Cursor-responsive parallax & subtle tilt (NO GPU upscaling!)
+        // Cursor-responsive parallax & subtle tilt (uses single smooth GPU transform, zero quickTo rotateX/Y warnings)
         let cleanupMouse: (() => void) | undefined;
         if (!isTouchDevice()) {
-          const qX = gsap.quickTo(tiltLayer, "x", {
-            duration: 0.85,
-            ease: "power3.out",
-          });
-          const qY = gsap.quickTo(tiltLayer, "y", {
-            duration: 0.85,
-            ease: "power3.out",
-          });
-          const qRotY = gsap.quickTo(tiltLayer, "rotateY", {
-            duration: 0.95,
-            ease: "power3.out",
-          });
-          const qRotX = gsap.quickTo(tiltLayer, "rotateX", {
-            duration: 0.95,
-            ease: "power3.out",
-          });
+          let targetX = 0, targetY = 0, targetRY = 0, targetRX = 0;
+          let curX = 0, curY = 0, curRY = 0, curRX = 0;
+          let rafId = 0;
+
           const qGlowX = glow
             ? gsap.quickTo(glow, "marginLeft", {
-                duration: 1.15,
+                duration: 1.1,
                 ease: "power3.out",
               })
             : null;
           const qSheenX = rimSheen
             ? gsap.quickTo(rimSheen, "marginLeft", {
-                duration: 1.25,
+                duration: 1.2,
                 ease: "power3.out",
               })
             : null;
 
+          const renderTilt = () => {
+            curX += (targetX - curX) * 0.08;
+            curY += (targetY - curY) * 0.08;
+            curRY += (targetRY - curRY) * 0.08;
+            curRX += (targetRX - curRX) * 0.08;
+
+            tiltLayer.style.transform = `perspective(1400px) translate3d(${curX.toFixed(2)}px, ${curY.toFixed(2)}px, 0) rotateY(${curRY.toFixed(2)}deg) rotateX(${curRX.toFixed(2)}deg)`;
+
+            const stillMoving =
+              Math.abs(targetX - curX) > 0.05 ||
+              Math.abs(targetY - curY) > 0.05 ||
+              Math.abs(targetRY - curRY) > 0.02 ||
+              Math.abs(targetRX - curRX) > 0.02;
+
+            if (stillMoving) {
+              rafId = window.requestAnimationFrame(renderTilt);
+            } else {
+              rafId = 0;
+            }
+          };
+
+          const kick = () => {
+            if (!rafId) rafId = window.requestAnimationFrame(renderTilt);
+          };
+
           const onMove = (e: MouseEvent) => {
             const nx = (e.clientX / window.innerWidth - 0.5) * 2;
             const ny = (e.clientY / window.innerHeight - 0.5) * 2;
-            qX(nx * 10);
-            qY(ny * 5);
-            qRotY(nx * 2.1);
-            qRotX(-ny * 1.4);
+            targetX = nx * 10;
+            targetY = ny * 5;
+            targetRY = nx * 2.1;
+            targetRX = -ny * 1.4;
+            kick();
             if (qGlowX) qGlowX(nx * 20);
             if (qSheenX) qSheenX(-nx * 16);
           };
 
           const onLeave = () => {
-            qX(0);
-            qY(0);
-            qRotY(0);
-            qRotX(0);
+            targetX = 0;
+            targetY = 0;
+            targetRY = 0;
+            targetRX = 0;
+            kick();
             if (qGlowX) qGlowX(0);
             if (qSheenX) qSheenX(0);
           };
@@ -324,6 +342,7 @@ export function CharacterStage() {
           window.addEventListener("mousemove", onMove, { passive: true });
           document.addEventListener("mouseleave", onLeave);
           cleanupMouse = () => {
+            if (rafId) window.cancelAnimationFrame(rafId);
             window.removeEventListener("mousemove", onMove);
             document.removeEventListener("mouseleave", onLeave);
           };

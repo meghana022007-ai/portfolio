@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowLeft,
@@ -100,6 +101,11 @@ export function CaseStudyModal({
   onSelectProject,
 }: CaseStudyModalProps) {
   const [previewIdx, setPreviewIdx] = useState(0);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     setPreviewIdx(0);
@@ -129,7 +135,9 @@ export function CaseStudyModal({
   const activePreview =
     project?.previews[previewIdx] ?? project?.previews[0] ?? null;
 
-  return (
+  if (!mounted) return null;
+
+  return createPortal(
     <AnimatePresence>
       {project && activePreview && (
         <motion.div
@@ -316,6 +324,7 @@ export function CaseStudyModal({
           </motion.div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 }
