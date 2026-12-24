@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-obsidian: #050304;
+  --color-surface: #0b0708;
+  --color-surface-elevated: #120b0d;
+  --color-oxblood: #6e0a12;
+  --color-crimson: #8c0f1a;
+  --color-accent: #b3202c;
+  --color-ivory: #ede6df;
+  --color-muted: #a69b93;
+  --color-subtle: #6e635c;
+  --color-hairline: rgba(237, 230, 223, 0.12);
+
+  --font-display: var(--font-anton), "Anton", Impact, sans-serif;
+  --font-sans: var(--font-inter-tight), "Inter Tight", system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), "Fraunces", Georgia, serif;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-obsidian: #050304;
+  --bg-oxblood: #6e0a12;
+  --bg-crimson: #8c0f1a;
+  --accent-red: #b3202c;
+  --text-primary: #ede6df;
+  --text-secondary: #a69b93;
+}
+
+html {
+  background-color: var(--bg-obsidian);
+  color: var(--text-primary);
+  font-family: var(--font-inter-tight), "Inter Tight", system-ui, sans-serif;
+  scroll-behavior: auto;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--bg-obsidian);
+  color: var(--text-primary);
+  min-height: 100svh;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: #8c0f1a;
+  color: #ede6df;
+}
+
+/* Accessible focus ring */
+:focus-visible {
+  outline: 2px solid #b3202c;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Lenis recommended styles */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* Seamless edge masking for the studio portrait so dark backdrop melts into #050304 */
+.character-mask-hero {
+  -webkit-mask-image:
+    radial-gradient(ellipse 76% 88% at 50% 48%, #000 58%, rgba(0, 0, 0, 0.85) 74%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 7%, #000 84%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(ellipse 76% 88% at 50% 48%, #000 58%, rgba(0, 0, 0, 0.85) 74%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 7%, #000 84%, transparent 100%);
+  mask-composite: intersect;
+}
+
+.character-mask-full {
+  -webkit-mask-image:
+    radial-gradient(ellipse 78% 92% at 50% 50%, #000 62%, rgba(0, 0, 0, 0.88) 78%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(ellipse 78% 92% at 50% 50%, #000 62%, rgba(0, 0, 0, 0.88) 78%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  mask-composite: intersect;
+}
+
+/* Display typography helpers */
+.font-editorial-display {
+  font-family: var(--font-anton), "Anton", Impact, sans-serif;
+  letter-spacing: -0.015em;
+  line-height: 0.92;
+}
+
+.font-expressive {
+  font-family: var(--font-fraunces), "Fraunces", Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+}
+
+/* Subtle glass panel */
+.glass-panel {
+  background: rgba(14, 8, 10, 0.62);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(237, 230, 223, 0.11);
+}
+
+/* Subtle CSS grain texture */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+/* Hide scrollbars inside horizontal inner regions where needed */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
