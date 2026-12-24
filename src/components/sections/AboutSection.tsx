@@ -63,7 +63,7 @@ export function AboutSection() {
           </div>
         </div>
 
-        {/* Right column: Editorial biography & verified facts */}
+        {/* Right column: Editorial biography & academic highlights */}
         <div className="lg:col-span-7 relative lg:bg-obsidian/40 lg:backdrop-blur-[6px] lg:rounded-3xl lg:p-10 xl:p-12 lg:border lg:border-ivory/[0.06]">
           <SectionLabel index="01" label="About" />
 
@@ -100,7 +100,7 @@ export function AboutSection() {
             </motion.p>
           </div>
 
-          {/* Verified education highlight strip */}
+          {/* Education highlight strip */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -128,7 +128,7 @@ export function AboutSection() {
                 {PORTFOLIO_DATA.education.cgpa}
               </p>
               <p className="text-[11px] uppercase tracking-[0.2em] text-muted mt-1">
-                Verified CGPA
+                CGPA
               </p>
             </div>
           </motion.div>

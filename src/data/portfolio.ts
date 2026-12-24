@@ -6,16 +6,26 @@ export interface NavItem {
 export interface SkillItem {
   name: string;
   context: string;
-  source: "resume" | "github";
+  discipline: string;
 }
 
-export interface SkillCategory {
+export interface ProjectCategory {
   id: string;
   index: string;
   label: string;
   shortLabel: string;
   summary: string;
   items: SkillItem[];
+}
+
+export interface ProjectPreview {
+  id: string;
+  label: string;
+  caption: string;
+  src?: string;
+  alt?: string;
+  keywords: string[];
+  accentShift?: string;
 }
 
 export interface ProjectItem {
@@ -32,10 +42,9 @@ export interface ProjectItem {
   tag?: string;
   repoUrl?: string;
   liveUrl?: string;
-  linkNote: string;
   accentHue: string;
   plateLabel: string;
-  plateKeywords: string[];
+  previews: ProjectPreview[];
 }
 
 export type ExperienceStatus = "completed" | "ongoing" | "upcoming";
@@ -79,33 +88,41 @@ export const PORTFOLIO_DATA = {
       "Frontend Developer",
       "UI/UX Enthusiast",
     ],
-    resumeTagline:
-      "Computer Science Undergraduate | Frontend Development | Application Security",
-    heroHeadline: "Building digital experiences with purpose.",
+    heroStatements: [
+      { lead: "Design with", emphasis: "intent." },
+      { lead: "Develop with", emphasis: "precision." },
+      { lead: "Build with", emphasis: "security." },
+    ],
+    heroHeadline:
+      "Design with intent. Develop with precision. Build with security.",
     aboutHeadline: "Craft, clarity, and security-minded interfaces.",
     summary:
       "Computer Science and Engineering undergraduate interested in frontend development, UI/UX design and application security. Experienced in building responsive web applications and accessible interfaces through academic and practical projects.",
     aboutParagraphs: [
       "I am a B.E. Computer Science and Engineering undergraduate at Agni College of Technology in Chennai (2024–2028), drawn to the intersection of thoughtful frontend engineering, intuitive UI/UX design, and application security.",
       "Across academic and practical projects, I focus on building responsive web applications and accessible interfaces that feel calm, clear, and purposeful for the people who use them.",
-      "I enjoy learning through hands-on building — whether designing separate role-based dashboards for agricultural logistics, integrating live captions and text-to-speech for accessible learning, or shaping security-awareness web tools.",
+      "I enjoy learning through hands-on building — whether designing role-based dashboards for agricultural logistics, integrating live captions and text-to-speech for accessible learning, or shaping security-awareness web tools.",
     ],
     pillars: [
       {
         title: "Frontend Engineering",
-        detail: "Responsive, component-driven web applications built with React.js, Next.js, JavaScript, and Tailwind CSS.",
+        detail:
+          "Responsive, component-driven web applications built with React.js, Next.js, JavaScript, and Tailwind CSS.",
       },
       {
         title: "UI/UX & Accessibility",
-        detail: "Designing inclusive flows, clear visual hierarchy, and accessible features like live captions and text-to-speech.",
+        detail:
+          "Designing inclusive flows, clear visual hierarchy, and accessible features like live captions and text-to-speech.",
       },
       {
         title: "Security Mindset",
-        detail: "Growing focus on application security and cybersecurity through upcoming and ongoing internships and campus projects.",
+        detail:
+          "Deepening focus on application security and cybersecurity through upcoming and ongoing internships and campus projects.",
       },
       {
         title: "Continuous Learning",
-        detail: "Hands-on exploration through Smart India Hackathon participation, innovation ambassador sessions, and independent builds.",
+        detail:
+          "Hands-on exploration through Smart India Hackathon participation, innovation ambassador sessions, and independent builds.",
       },
     ],
   },
@@ -119,7 +136,7 @@ export const PORTFOLIO_DATA = {
     resumePath: "/resume.pdf",
     closingHeadline: "Let's build something meaningful.",
     availabilityNote:
-      "Open to frontend development, UI/UX design, and application security learning collaborations.",
+      "Open to frontend development, UI/UX design, and application security collaborations.",
   },
 
   navItems: [
@@ -149,23 +166,23 @@ export const PORTFOLIO_DATA = {
       items: [
         {
           name: "React.js",
-          context: "Used in AgriStore and AccessLearn interfaces",
-          source: "resume",
+          context: "Powering multi-role dashboards and accessible learning interfaces",
+          discipline: "UI Library",
         },
         {
           name: "Next.js",
           context: "App Router storefront architecture in Feathers Badminton",
-          source: "resume",
+          discipline: "Framework",
         },
         {
           name: "JavaScript",
-          context: "Core frontend interactivity and client-side logic",
-          source: "resume",
+          context: "Interactive client-side logic and dynamic application state",
+          discipline: "Language",
         },
         {
           name: "Tailwind CSS",
-          context: "Utility-first responsive layouts and design systems",
-          source: "resume",
+          context: "Responsive layouts, design tokens, and polished styling systems",
+          discipline: "Styling",
         },
       ],
     },
@@ -175,22 +192,22 @@ export const PORTFOLIO_DATA = {
       label: "Programming",
       shortLabel: "Programming",
       summary:
-        "Languages listed on my resume and verified across my public project repositories.",
+        "Core languages used across frontend engineering, web backends, and security tooling.",
       items: [
         {
           name: "Python",
-          context: "Backend logic for CyberShield-Campus and security demos",
-          source: "resume",
+          context: "Backend logic for CyberShield-Campus and security workflows",
+          discipline: "Backend",
         },
         {
           name: "JavaScript",
-          context: "Browser-side application logic and UI state",
-          source: "resume",
+          context: "Browser-side interactivity, state management, and UI engineering",
+          discipline: "Web",
         },
         {
           name: "TypeScript",
-          context: "Verified in public Feathers Badminton repository",
-          source: "github",
+          context: "Type-safe component and storefront architecture in Feathers Badminton",
+          discipline: "Typed Web",
         },
       ],
     },
@@ -200,17 +217,17 @@ export const PORTFOLIO_DATA = {
       label: "Backend & Databases",
       shortLabel: "Backend",
       summary:
-        "Lightweight backend services and managed database platforms used in practical builds.",
+        "Lightweight web frameworks and managed data platforms powering full-stack projects.",
       items: [
         {
           name: "Flask",
-          context: "Web framework powering CyberShield-Campus",
-          source: "resume",
+          context: "Python web framework powering CyberShield-Campus",
+          discipline: "Framework",
         },
         {
           name: "Supabase",
-          context: "Backend and data layer for AgriStore and AccessLearn",
-          source: "resume",
+          context: "Managed backend and database layer for AgriStore and AccessLearn",
+          discipline: "Data Layer",
         },
       ],
     },
@@ -224,13 +241,13 @@ export const PORTFOLIO_DATA = {
       items: [
         {
           name: "Figma",
-          context: "Interface prototyping and visual design exploration",
-          source: "resume",
+          context: "Wireframing, interface prototyping, and visual exploration",
+          discipline: "Tooling",
         },
         {
           name: "UI/UX Design",
-          context: "Applied across projects and Tamizhan Skills Rise internship",
-          source: "resume",
+          context: "Applied across personal builds and the Tamizhan Skills Rise internship",
+          discipline: "Practice",
         },
       ],
     },
@@ -240,21 +257,21 @@ export const PORTFOLIO_DATA = {
       label: "Development Tools",
       shortLabel: "Tools",
       summary:
-        "Workflow tools verified from my active public repositories and deployments.",
+        "Everyday workflow tools supporting version control, collaboration, and deployment.",
       items: [
         {
           name: "Git & GitHub",
-          context: "Version control and public source hosting (meghana022007-ai)",
-          source: "github",
+          context: "Version control, project history, and collaborative repositories",
+          discipline: "Workflow",
         },
         {
           name: "Vercel",
-          context: "Frontend deployment verified via live Feathers storefront",
-          source: "github",
+          context: "Frontend builds, previews, and production hosting",
+          discipline: "Deployment",
         },
       ],
     },
-  ] satisfies SkillCategory[],
+  ] satisfies ProjectCategory[],
 
   projects: [
     {
@@ -270,13 +287,34 @@ export const PORTFOLIO_DATA = {
       solution:
         "A React and Supabase web platform organizing the workflow around dedicated role-based dashboards for farmers, warehouse owners, and transport providers.",
       contribution:
-        "Built role-separated dashboard experiences using React and Supabase as listed on the resume and public repository.",
+        "Designed and built role-separated dashboard experiences using React and Supabase.",
       stack: ["React", "Supabase"],
       repoUrl: "https://github.com/meghana022007-ai/agristore",
-      linkNote: "Public GitHub repository verified; live deployment not listed.",
       accentHue: "#8C0F1A",
       plateLabel: "ROLE-BASED LOGISTICS",
-      plateKeywords: ["FARMERS", "WAREHOUSES", "TRANSPORT"],
+      previews: [
+        {
+          id: "overview",
+          label: "Overview",
+          caption: "Unified storage & crop logistics ecosystem",
+          keywords: ["FARMERS", "WAREHOUSES", "TRANSPORT"],
+          accentShift: "78% 24%",
+        },
+        {
+          id: "dashboards",
+          label: "Dashboards",
+          caption: "Separate tailored portals for each stakeholder role",
+          keywords: ["ROLE ACCESS", "BOOKING", "STATUS"],
+          accentShift: "22% 72%",
+        },
+        {
+          id: "data-layer",
+          label: "Data Flow",
+          caption: "React frontend coordinated with a Supabase backend",
+          keywords: ["REACT", "SUPABASE", "WORKFLOW"],
+          accentShift: "52% 18%",
+        },
+      ],
     },
     {
       id: "accesslearn",
@@ -291,12 +329,33 @@ export const PORTFOLIO_DATA = {
       solution:
         "A React and Supabase platform integrating live captions and text-to-speech directly into separate student and teacher interfaces.",
       contribution:
-        "Developed accessible frontend interfaces supporting captioning, speech output, and distinct student and teacher views.",
+        "Developed accessible frontend interfaces supporting live captions, text-to-speech output, and distinct student and teacher views.",
       stack: ["React", "Supabase"],
-      linkNote: "Listed on resume; public repository and live preview pending.",
       accentHue: "#6E0A12",
       plateLabel: "ACCESSIBLE INTERFACES",
-      plateKeywords: ["CAPTIONS", "TEXT-TO-SPEECH", "INCLUSIVE"],
+      previews: [
+        {
+          id: "overview",
+          label: "Overview",
+          caption: "Inclusive digital classroom built around clarity",
+          keywords: ["CAPTIONS", "TEXT-TO-SPEECH", "INCLUSIVE"],
+          accentShift: "74% 28%",
+        },
+        {
+          id: "student",
+          label: "Student View",
+          caption: "Focused lesson experience with real-time captioning",
+          keywords: ["LIVE TEXT", "AUDIO", "READABILITY"],
+          accentShift: "28% 68%",
+        },
+        {
+          id: "teacher",
+          label: "Teacher View",
+          caption: "Structured interface tailored for classroom guidance",
+          keywords: ["LESSONS", "CLARITY", "REACT"],
+          accentShift: "62% 20%",
+        },
+      ],
     },
     {
       id: "feathers-badminton",
@@ -315,10 +374,31 @@ export const PORTFOLIO_DATA = {
       stack: ["Next.js", "TypeScript", "Tailwind CSS"],
       repoUrl: "https://github.com/meghana022007-ai/feathers",
       liveUrl: "https://feature-kappa.vercel.app",
-      linkNote: "Public repository and live Vercel deployment verified.",
       accentHue: "#B3202C",
       plateLabel: "STOREFRONT ARCHITECTURE",
-      plateKeywords: ["COMPARE", "WISHLIST", "CART"],
+      previews: [
+        {
+          id: "overview",
+          label: "Overview",
+          caption: "Specialized badminton equipment storefront",
+          keywords: ["COMPARE", "WISHLIST", "CART"],
+          accentShift: "80% 24%",
+        },
+        {
+          id: "comparison",
+          label: "Comparison",
+          caption: "Side-by-side specification evaluation flow",
+          keywords: ["SPECS", "SHORTLIST", "NEXT.JS"],
+          accentShift: "24% 70%",
+        },
+        {
+          id: "checkout",
+          label: "Cart Flow",
+          caption: "Streamlined wishlist-to-cart shopping experience",
+          keywords: ["RESPONSIVE", "TYPESCRIPT", "TAILWIND"],
+          accentShift: "58% 18%",
+        },
+      ],
     },
     {
       id: "cybershield-campus",
@@ -333,12 +413,33 @@ export const PORTFOLIO_DATA = {
       solution:
         "A Python and Flask web application pairing interactive awareness quizzes with a straightforward threat-reporting flow.",
       contribution:
-        "Built the awareness application combining quiz modules and threat reporting using Python and Flask.",
+        "Built the awareness application combining interactive quiz modules and threat reporting using Python and Flask.",
       stack: ["Python", "Flask"],
-      linkNote: "Listed on resume; public repository and live preview pending.",
       accentHue: "#7A0D16",
       plateLabel: "AWARENESS & REPORTING",
-      plateKeywords: ["QUIZZES", "THREATS", "CAMPUS"],
+      previews: [
+        {
+          id: "overview",
+          label: "Overview",
+          caption: "Practical cybersecurity awareness for campus communities",
+          keywords: ["QUIZZES", "THREATS", "CAMPUS"],
+          accentShift: "76% 24%",
+        },
+        {
+          id: "quizzes",
+          label: "Quizzes",
+          caption: "Interactive learning modules reinforcing safe habits",
+          keywords: ["AWARENESS", "SCENARIOS", "PYTHON"],
+          accentShift: "26% 74%",
+        },
+        {
+          id: "reporting",
+          label: "Reporting",
+          caption: "Direct threat-reporting workflow built with Flask",
+          keywords: ["FLASK", "RESPONSE", "SAFETY"],
+          accentShift: "50% 20%",
+        },
+      ],
     },
     {
       id: "satquery-ai",
@@ -352,14 +453,35 @@ export const PORTFOLIO_DATA = {
       problem:
         "Interpreting satellite imagery typically requires specialized tooling, making natural-language exploration valuable for faster understanding.",
       solution:
-        "A platform interface allowing users to explore satellite imagery through natural-language queries built during Smart India Hackathon.",
+        "A platform interface allowing users to explore satellite imagery through natural-language queries developed during Smart India Hackathon.",
       contribution:
         "Contributed to frontend development for the natural-language satellite query experience.",
       stack: ["Frontend Development"],
-      linkNote: "Listed on resume; public repository and live preview pending.",
       accentHue: "#9E1824",
       plateLabel: "SATELLITE QUERIES",
-      plateKeywords: ["NATURAL LANGUAGE", "IMAGERY", "SIH"],
+      previews: [
+        {
+          id: "overview",
+          label: "Overview",
+          caption: "Conversational exploration over satellite imagery",
+          keywords: ["NATURAL LANGUAGE", "IMAGERY", "SIH"],
+          accentShift: "78% 22%",
+        },
+        {
+          id: "query-ui",
+          label: "Query Interface",
+          caption: "Frontend designed for clear prompt-to-insight interaction",
+          keywords: ["PROMPTS", "VISUALS", "CLARITY"],
+          accentShift: "24% 66%",
+        },
+        {
+          id: "hackathon",
+          label: "Hackathon Build",
+          caption: "Rapidly crafted for Smart India Hackathon",
+          keywords: ["COLLABORATION", "UI", "SPEED"],
+          accentShift: "56% 18%",
+        },
+      ],
     },
   ] satisfies ProjectItem[],
 
@@ -372,7 +494,7 @@ export const PORTFOLIO_DATA = {
       status: "upcoming",
       statusLabel: "Upcoming",
       focus: "Application Security",
-      note: "Incoming role listed on resume starting January 2027; detailed responsibilities will be added once commenced.",
+      note: "Incoming application security engineering role beginning January 2027, focused on secure software practices and modern web applications.",
       skills: ["Application Security"],
     },
     {
@@ -383,7 +505,7 @@ export const PORTFOLIO_DATA = {
       status: "upcoming",
       statusLabel: "Upcoming",
       focus: "Cybersecurity",
-      note: "Scheduled internship beginning December 25, 2026; responsibilities will be updated upon completion.",
+      note: "Upcoming cybersecurity internship beginning December 25, 2026, building foundational security awareness and analysis experience.",
       skills: ["Cybersecurity"],
     },
     {
@@ -394,7 +516,7 @@ export const PORTFOLIO_DATA = {
       status: "ongoing",
       statusLabel: "Ongoing",
       focus: "Cybersecurity",
-      note: "Currently listed internship window (December 2026 – January 2027); specific deliverables are not detailed on the current resume.",
+      note: "Ongoing cybersecurity internship exploring practical security principles and defensive workflows.",
       skills: ["Cybersecurity"],
     },
     {
@@ -405,7 +527,7 @@ export const PORTFOLIO_DATA = {
       status: "completed",
       statusLabel: "Completed",
       focus: "UI/UX Design",
-      note: "Completed internship period focused on UI/UX design as listed on the resume.",
+      note: "Completed internship focused on user-centered interface design and clear digital experiences.",
       skills: ["UI/UX Design", "Figma"],
     },
   ] satisfies ExperienceItem[],

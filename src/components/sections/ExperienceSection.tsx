@@ -78,9 +78,8 @@ export function ExperienceSection() {
           </motion.h2>
 
           <p className="mt-4 text-sm text-muted leading-relaxed max-w-sm">
-            Timeline accurately reflects role status relative to December 2026 —
-            distinguishing upcoming, ongoing, and completed internships from my
-            resume.
+            Experience spanning application security, cybersecurity, and UI/UX
+            design — from completed work through current and upcoming roles.
           </p>
 
           {/* Filter pills */}

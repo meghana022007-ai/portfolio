@@ -85,7 +85,7 @@ export function ContactSection() {
       />
 
       <div className="relative z-10 mx-auto max-w-[1440px] grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-end">
-        {/* Left: Oversized headline + verified contact actions */}
+        {/* Left: Oversized headline + contact actions */}
         <div className="lg:col-span-7">
           <SectionLabel index="06" label="Contact" />
 
@@ -143,7 +143,7 @@ export function ContactSection() {
             </button>
           </motion.div>
 
-          {/* Verified links grid */}
+          {/* Social & document links */}
           <div className="mt-10 pt-8 border-t border-ivory/12 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl">
             <a
               href={PORTFOLIO_DATA.contact.linkedin}

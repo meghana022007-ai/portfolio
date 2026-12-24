@@ -64,12 +64,12 @@ export function SkillsSection() {
           </motion.h2>
 
           <p className="mt-4 text-sm sm:text-base text-muted leading-relaxed max-w-xl">
-            Every skill below is verified from my resume or active public
-            repositories — no arbitrary percentages or proficiency bars.
+            Core technologies and design tools I use to craft responsive
+            interfaces, reliable backends, and thoughtful digital products.
           </p>
         </div>
 
-        {/* Main interactive showcase (constrained to ~70% width on desktop so character stays clear on right) */}
+        {/* Main interactive showcase (constrained on desktop so character stays clear on right) */}
         <div className="mt-12 lg:max-w-[66%] xl:max-w-[68%]">
           {/* Category selector tabs */}
           <div
@@ -159,7 +159,7 @@ export function SkillsSection() {
                   </p>
                 </div>
 
-                {/* Verified skill rows */}
+                {/* Skill rows */}
                 <ul className="divide-y divide-ivory/10 mt-2">
                   {activeCategory.items.map((skill, idx) => (
                     <motion.li
@@ -186,15 +186,8 @@ export function SkillsSection() {
                         <span className="text-xs sm:text-sm text-muted">
                           {skill.context}
                         </span>
-                        <span
-                          className={cn(
-                            "inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] uppercase tracking-[0.16em] font-medium border shrink-0",
-                            skill.source === "resume"
-                              ? "border-ivory/15 text-ivory/80 bg-ivory/[0.04]"
-                              : "border-accent/35 text-accent bg-oxblood/25"
-                          )}
-                        >
-                          {skill.source === "resume" ? "Resume" : "GitHub"}
+                        <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] uppercase tracking-[0.16em] font-medium border border-ivory/12 text-ivory/75 bg-ivory/[0.04] shrink-0">
+                          {skill.discipline}
                         </span>
                       </div>
                     </motion.li>
@@ -204,12 +197,12 @@ export function SkillsSection() {
             </AnimatePresence>
           </div>
 
-          {/* Compact overview index across all categories */}
+          {/* Compact footer link */}
           <div className="mt-6 flex flex-wrap items-center justify-between gap-3 text-xs text-muted">
             <p>
-              Showing {activeCategory.items.length} verified{" "}
-              {activeCategory.items.length === 1 ? "entry" : "entries"} in{" "}
-              <span className="text-ivory">{activeCategory.label}</span>
+              {activeCategory.items.length}{" "}
+              {activeCategory.items.length === 1 ? "technology" : "technologies"}{" "}
+              in <span className="text-ivory">{activeCategory.label}</span>
             </p>
             <a
               href={PORTFOLIO_DATA.contact.github}
@@ -217,7 +210,7 @@ export function SkillsSection() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 text-ivory/85 hover:text-accent transition-colors"
             >
-              <span>Inspect source on GitHub</span>
+              <span>View GitHub profile</span>
               <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
             </a>
           </div>

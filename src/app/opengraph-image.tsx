@@ -51,13 +51,13 @@ export default function OpenGraphImage() {
           </div>
           <div
             style={{
-              fontSize: 36,
+              fontSize: 32,
               fontStyle: "italic",
               color: "#EDE6DF",
               opacity: 0.9,
             }}
           >
-            Building digital experiences with purpose.
+            Design with intent. Develop with precision. Build with security.
           </div>
         </div>
 

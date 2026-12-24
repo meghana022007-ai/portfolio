@@ -47,9 +47,9 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Meghana N" }],
   openGraph: {
-    title: "Meghana N — Building digital experiences with purpose.",
+    title: "Meghana N — Design with intent. Develop with precision. Build with security.",
     description:
-      "Cinematic developer portfolio of Meghana N — Computer Science Undergraduate, Frontend Developer, UI/UX Enthusiast.",
+      "Portfolio of Meghana N — Computer Science Undergraduate, Frontend Developer, UI/UX Enthusiast.",
     type: "website",
     locale: "en_IN",
     siteName: "Meghana N",
@@ -58,7 +58,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Meghana N — Frontend Developer & CS Undergraduate",
     description:
-      "Building digital experiences with purpose. Explore projects, skills, and experience.",
+      "Design with intent. Develop with precision. Build with security.",
   },
 };
 
