@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#050304"/>
-  <rect x="2" y="2" width="60" height="60" rx="12" stroke="#6E0A12" stroke-width="2"/>
+  <rect width="64" height="64" rx="14" fill="#111116"/>
+  <rect x="2" y="2" width="60" height="60" rx="12" stroke="#A99BCB" stroke-opacity="0.35" stroke-width="2"/>
   <text
     x="50%"
     y="54%"
@@ -10,7 +10,7 @@
     font-size="38"
     font-weight="900"
     letter-spacing="-1"
-    fill="#EDE6DF"
+    fill="#F5F3FA"
   >M</text>
-  <circle cx="48" cy="46" r="4" fill="#B3202C"/>
+  <circle cx="48" cy="46" r="4" fill="#A99BCB"/>
 </svg>

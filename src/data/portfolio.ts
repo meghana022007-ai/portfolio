@@ -9,7 +9,7 @@ export interface SkillItem {
   discipline: string;
 }
 
-export interface ProjectCategory {
+export interface SkillCategory {
   id: string;
   index: string;
   label: string;
@@ -42,7 +42,7 @@ export interface ProjectItem {
   tag?: string;
   repoUrl?: string;
   liveUrl?: string;
-  accentHue: string;
+  surfaceTint: string;
   plateLabel: string;
   previews: ProjectPreview[];
 }
@@ -83,46 +83,40 @@ export const PORTFOLIO_DATA = {
     fullName: "Meghana N",
     monogram: "M.",
     location: "Chennai, India",
+    heroGreeting: "Hi, I'm Meghana.",
+    heroIdentity: "Developer. Designer. Security enthusiast.",
+    heroDescription:
+      "I'm a Computer Science undergraduate passionate about frontend development, UI/UX design and application security. I enjoy building digital experiences that are intuitive, accessible and secure.",
     roles: [
-      "Computer Science Undergraduate",
-      "Frontend Developer",
-      "UI/UX Enthusiast",
+      "Developer",
+      "Designer",
+      "Security enthusiast",
     ],
-    heroStatements: [
-      { lead: "Design with", emphasis: "intent." },
-      { lead: "Develop with", emphasis: "precision." },
-      { lead: "Build with", emphasis: "security." },
-    ],
-    heroHeadline:
-      "Design with intent. Develop with precision. Build with security.",
-    aboutHeadline: "Craft, clarity, and security-minded interfaces.",
-    summary:
-      "Computer Science and Engineering undergraduate interested in frontend development, UI/UX design and application security. Experienced in building responsive web applications and accessible interfaces through academic and practical projects.",
-    aboutParagraphs: [
-      "I am a B.E. Computer Science and Engineering undergraduate at Agni College of Technology in Chennai (2024–2028), drawn to the intersection of thoughtful frontend engineering, intuitive UI/UX design, and application security.",
-      "Across academic and practical projects, I focus on building responsive web applications and accessible interfaces that feel calm, clear, and purposeful for the people who use them.",
-      "I enjoy learning through hands-on building — whether designing role-based dashboards for agricultural logistics, integrating live captions and text-to-speech for accessible learning, or shaping security-awareness web tools.",
-    ],
+    aboutHeading: "Get to know me.",
+    aboutPrimary:
+      "I'm Meghana, a Computer Science and Engineering undergraduate at Agni College of Technology. My interests lie at the intersection of software development, design and cybersecurity.",
+    aboutSecondary:
+      "I enjoy creating applications that combine thoughtful interfaces with practical functionality. Through projects, internships and continuous learning, I'm developing my skills in building accessible, user-focused and secure digital solutions.",
     pillars: [
       {
-        title: "Frontend Engineering",
+        title: "Frontend Development",
         detail:
           "Responsive, component-driven web applications built with React.js, Next.js, JavaScript, and Tailwind CSS.",
       },
       {
         title: "UI/UX & Accessibility",
         detail:
-          "Designing inclusive flows, clear visual hierarchy, and accessible features like live captions and text-to-speech.",
+          "Clean visual hierarchy, thoughtful flows, and inclusive features such as live captions and text-to-speech.",
       },
       {
-        title: "Security Mindset",
+        title: "Application Security",
         detail:
-          "Deepening focus on application security and cybersecurity through upcoming and ongoing internships and campus projects.",
+          "Building my foundation in cybersecurity and secure development through internships and practical projects.",
       },
       {
         title: "Continuous Learning",
         detail:
-          "Hands-on exploration through Smart India Hackathon participation, innovation ambassador sessions, and independent builds.",
+          "Growing steadily through hackathons, workshops, certifications, and hands-on experimentation.",
       },
     ],
   },
@@ -134,9 +128,9 @@ export const PORTFOLIO_DATA = {
     github: "https://github.com/meghana022007-ai",
     githubHandle: "github.com/meghana022007-ai",
     resumePath: "/resume.pdf",
-    closingHeadline: "Let's build something meaningful.",
+    closingHeading: "Let's connect.",
     availabilityNote:
-      "Open to frontend development, UI/UX design, and application security collaborations.",
+      "I'm open to new opportunities, meaningful collaborations and conversations about technology, design and security.",
   },
 
   navItems: [
@@ -162,26 +156,26 @@ export const PORTFOLIO_DATA = {
       label: "Frontend Development",
       shortLabel: "Frontend",
       summary:
-        "Component-driven, responsive web interfaces focused on visual clarity and usability.",
+        "Component-driven, responsive interfaces focused on clarity and usability.",
       items: [
         {
           name: "React.js",
-          context: "Powering multi-role dashboards and accessible learning interfaces",
+          context: "Building multi-role dashboards and accessible learning interfaces",
           discipline: "UI Library",
         },
         {
           name: "Next.js",
-          context: "App Router storefront architecture in Feathers Badminton",
+          context: "Structuring App Router storefronts like Feathers Badminton",
           discipline: "Framework",
         },
         {
           name: "JavaScript",
-          context: "Interactive client-side logic and dynamic application state",
+          context: "Writing interactive client-side logic and state flows",
           discipline: "Language",
         },
         {
           name: "Tailwind CSS",
-          context: "Responsive layouts, design tokens, and polished styling systems",
+          context: "Styling responsive layouts and consistent interface systems",
           discipline: "Styling",
         },
       ],
@@ -192,21 +186,21 @@ export const PORTFOLIO_DATA = {
       label: "Programming",
       shortLabel: "Programming",
       summary:
-        "Core languages used across frontend engineering, web backends, and security tooling.",
+        "Core languages I use across web development and security-focused projects.",
       items: [
         {
           name: "Python",
-          context: "Backend logic for CyberShield-Campus and security workflows",
+          context: "Backend logic for CyberShield-Campus and security demos",
           discipline: "Backend",
         },
         {
           name: "JavaScript",
-          context: "Browser-side interactivity, state management, and UI engineering",
+          context: "Interactive browser logic and dynamic UI state",
           discipline: "Web",
         },
         {
           name: "TypeScript",
-          context: "Type-safe component and storefront architecture in Feathers Badminton",
+          context: "Typed component and storefront code in Feathers Badminton",
           discipline: "Typed Web",
         },
       ],
@@ -217,16 +211,16 @@ export const PORTFOLIO_DATA = {
       label: "Backend & Databases",
       shortLabel: "Backend",
       summary:
-        "Lightweight web frameworks and managed data platforms powering full-stack projects.",
+        "Lightweight frameworks and managed data services behind my web applications.",
       items: [
         {
           name: "Flask",
-          context: "Python web framework powering CyberShield-Campus",
+          context: "Web framework powering CyberShield-Campus",
           discipline: "Framework",
         },
         {
           name: "Supabase",
-          context: "Managed backend and database layer for AgriStore and AccessLearn",
+          context: "Backend and database layer for AgriStore and AccessLearn",
           discipline: "Data Layer",
         },
       ],
@@ -237,16 +231,16 @@ export const PORTFOLIO_DATA = {
       label: "UI/UX Design",
       shortLabel: "UI/UX",
       summary:
-        "User-centered interface design grounded in accessibility, legibility, and clear flows.",
+        "Designing clear, approachable interfaces with accessibility in mind.",
       items: [
         {
           name: "Figma",
-          context: "Wireframing, interface prototyping, and visual exploration",
+          context: "Wireframing, prototyping, and layout exploration",
           discipline: "Tooling",
         },
         {
           name: "UI/UX Design",
-          context: "Applied across personal builds and the Tamizhan Skills Rise internship",
+          context: "Applied across personal projects and my internship at Tamizhan Skills Rise",
           discipline: "Practice",
         },
       ],
@@ -257,21 +251,21 @@ export const PORTFOLIO_DATA = {
       label: "Development Tools",
       shortLabel: "Tools",
       summary:
-        "Everyday workflow tools supporting version control, collaboration, and deployment.",
+        "Daily tools I use to manage code, collaborate, and deploy applications.",
       items: [
         {
           name: "Git & GitHub",
-          context: "Version control, project history, and collaborative repositories",
+          context: "Version control, project history, and collaboration",
           discipline: "Workflow",
         },
         {
           name: "Vercel",
-          context: "Frontend builds, previews, and production hosting",
+          context: "Frontend builds, previews, and hosting",
           discipline: "Deployment",
         },
       ],
     },
-  ] satisfies ProjectCategory[],
+  ] satisfies SkillCategory[],
 
   projects: [
     {
@@ -281,36 +275,36 @@ export const PORTFOLIO_DATA = {
       subtitle: "Agricultural Storage & Logistics",
       category: "Web Platform",
       shortDescription:
-        "Agricultural storage and logistics platform connecting farmers, warehouse owners and transport providers through separate dashboards.",
+        "A platform that connects farmers, warehouse owners, and transport providers through dedicated dashboards for storage and logistics.",
       problem:
-        "Farmers, warehouse owners, and transport providers need a coordinated way to discover storage capacity and manage crop logistics without disconnected communication.",
+        "Coordinating crop storage and transport often involves disconnected communication between farmers, warehouse owners, and logistics providers.",
       solution:
-        "A React and Supabase web platform organizing the workflow around dedicated role-based dashboards for farmers, warehouse owners, and transport providers.",
+        "Built separate role-based dashboards with React and Supabase so each group can manage its part of the workflow in one place.",
       contribution:
-        "Designed and built role-separated dashboard experiences using React and Supabase.",
+        "Designed and built the role-separated dashboard experiences using React and Supabase.",
       stack: ["React", "Supabase"],
       repoUrl: "https://github.com/meghana022007-ai/agristore",
-      accentHue: "#8C0F1A",
-      plateLabel: "ROLE-BASED LOGISTICS",
+      surfaceTint: "#38314D",
+      plateLabel: "ROLE-BASED PLATFORM",
       previews: [
         {
           id: "overview",
           label: "Overview",
-          caption: "Unified storage & crop logistics ecosystem",
+          caption: "Storage and crop logistics workflow in one platform",
           keywords: ["FARMERS", "WAREHOUSES", "TRANSPORT"],
           accentShift: "78% 24%",
         },
         {
           id: "dashboards",
           label: "Dashboards",
-          caption: "Separate tailored portals for each stakeholder role",
+          caption: "Separate interfaces tailored to each user role",
           keywords: ["ROLE ACCESS", "BOOKING", "STATUS"],
           accentShift: "22% 72%",
         },
         {
           id: "data-layer",
           label: "Data Flow",
-          caption: "React frontend coordinated with a Supabase backend",
+          caption: "React frontend paired with a Supabase backend",
           keywords: ["REACT", "SUPABASE", "WORKFLOW"],
           accentShift: "52% 18%",
         },
@@ -320,38 +314,38 @@ export const PORTFOLIO_DATA = {
       id: "accesslearn",
       index: "02",
       title: "AccessLearn",
-      subtitle: "Inclusive Learning Experience",
+      subtitle: "Accessible Learning Platform",
       category: "Accessibility & EdTech",
       shortDescription:
-        "Accessible learning platform with live captions, text-to-speech and student and teacher interfaces.",
+        "A learning platform designed around accessibility, featuring live captions, text-to-speech, and separate views for students and teachers.",
       problem:
-        "Digital classrooms often overlook learners who benefit from real-time visual captions and audio reading assistance alongside structured teacher workflows.",
+        "Many digital learning tools leave out built-in support for students who rely on live captions or audio playback while following lessons.",
       solution:
-        "A React and Supabase platform integrating live captions and text-to-speech directly into separate student and teacher interfaces.",
+        "Integrated live captions and text-to-speech into structured student and teacher interfaces using React and Supabase.",
       contribution:
-        "Developed accessible frontend interfaces supporting live captions, text-to-speech output, and distinct student and teacher views.",
+        "Built the accessible frontend views supporting captioning, speech output, and separate student and teacher flows.",
       stack: ["React", "Supabase"],
-      accentHue: "#6E0A12",
-      plateLabel: "ACCESSIBLE INTERFACES",
+      surfaceTint: "#322C46",
+      plateLabel: "ACCESSIBLE LEARNING",
       previews: [
         {
           id: "overview",
           label: "Overview",
-          caption: "Inclusive digital classroom built around clarity",
+          caption: "Digital classroom designed for readability and access",
           keywords: ["CAPTIONS", "TEXT-TO-SPEECH", "INCLUSIVE"],
           accentShift: "74% 28%",
         },
         {
           id: "student",
           label: "Student View",
-          caption: "Focused lesson experience with real-time captioning",
+          caption: "Focused lesson interface with real-time captions",
           keywords: ["LIVE TEXT", "AUDIO", "READABILITY"],
           accentShift: "28% 68%",
         },
         {
           id: "teacher",
           label: "Teacher View",
-          caption: "Structured interface tailored for classroom guidance",
+          caption: "Structured interface for guiding classroom sessions",
           keywords: ["LESSONS", "CLARITY", "REACT"],
           accentShift: "62% 20%",
         },
@@ -361,40 +355,40 @@ export const PORTFOLIO_DATA = {
       id: "feathers-badminton",
       index: "03",
       title: "Feathers Badminton",
-      subtitle: "Equipment E-Commerce Frontend",
+      subtitle: "E-Commerce Frontend",
       category: "E-Commerce",
       shortDescription:
-        "E-commerce frontend with product comparison, wishlist and shopping cart features.",
+        "A badminton equipment storefront built with Next.js, including product comparison, wishlist management, and a shopping cart.",
       problem:
-        "Choosing specialized badminton gear requires comparing specifications side by side while saving shortlisted items smoothly through to cart.",
+        "Players choosing badminton gear often want to compare specifications side by side before narrowing down a shortlist to buy.",
       solution:
-        "A Next.js storefront combining product comparison, wishlist management, and shopping cart workflows in a focused responsive interface.",
+        "Created a responsive storefront combining product comparison, a wishlist, and cart workflows in Next.js.",
       contribution:
-        "Engineered customer-facing Next.js e-commerce views covering comparison, wishlist, and cart journeys.",
+        "Developed customer-facing e-commerce views covering comparison, wishlist, and shopping cart features.",
       stack: ["Next.js", "TypeScript", "Tailwind CSS"],
       repoUrl: "https://github.com/meghana022007-ai/feathers",
       liveUrl: "https://feature-kappa.vercel.app",
-      accentHue: "#B3202C",
-      plateLabel: "STOREFRONT ARCHITECTURE",
+      surfaceTint: "#3D3554",
+      plateLabel: "STOREFRONT",
       previews: [
         {
           id: "overview",
           label: "Overview",
-          caption: "Specialized badminton equipment storefront",
+          caption: "Focused storefront for badminton equipment",
           keywords: ["COMPARE", "WISHLIST", "CART"],
           accentShift: "80% 24%",
         },
         {
           id: "comparison",
           label: "Comparison",
-          caption: "Side-by-side specification evaluation flow",
+          caption: "Side-by-side specification review for shortlisted gear",
           keywords: ["SPECS", "SHORTLIST", "NEXT.JS"],
           accentShift: "24% 70%",
         },
         {
           id: "checkout",
           label: "Cart Flow",
-          caption: "Streamlined wishlist-to-cart shopping experience",
+          caption: "Smooth transition from saved items to cart",
           keywords: ["RESPONSIVE", "TYPESCRIPT", "TAILWIND"],
           accentShift: "58% 18%",
         },
@@ -404,38 +398,38 @@ export const PORTFOLIO_DATA = {
       id: "cybershield-campus",
       index: "04",
       title: "CyberShield-Campus",
-      subtitle: "Campus Security Awareness",
+      subtitle: "Cybersecurity Awareness App",
       category: "Application Security",
       shortDescription:
-        "Cybersecurity awareness application with quizzes and threat reporting.",
+        "A web application built with Python and Flask to support campus cybersecurity awareness through quizzes and threat reporting.",
       problem:
-        "Campus communities need approachable, practical tools to build everyday cybersecurity awareness and report potential threats clearly.",
+        "Students need simple, approachable ways to practice basic cybersecurity habits and report suspicious incidents.",
       solution:
-        "A Python and Flask web application pairing interactive awareness quizzes with a straightforward threat-reporting flow.",
+        "Combined interactive awareness quizzes with a straightforward threat-reporting workflow in a Python and Flask application.",
       contribution:
-        "Built the awareness application combining interactive quiz modules and threat reporting using Python and Flask.",
+        "Built the quiz modules and threat-reporting flow using Python and Flask.",
       stack: ["Python", "Flask"],
-      accentHue: "#7A0D16",
-      plateLabel: "AWARENESS & REPORTING",
+      surfaceTint: "#352F4A",
+      plateLabel: "SECURITY AWARENESS",
       previews: [
         {
           id: "overview",
           label: "Overview",
-          caption: "Practical cybersecurity awareness for campus communities",
-          keywords: ["QUIZZES", "THREATS", "CAMPUS"],
+          caption: "Campus cybersecurity awareness and reporting tool",
+          keywords: ["QUIZZES", "REPORTING", "CAMPUS"],
           accentShift: "76% 24%",
         },
         {
           id: "quizzes",
           label: "Quizzes",
-          caption: "Interactive learning modules reinforcing safe habits",
+          caption: "Short interactive checks focused on everyday security habits",
           keywords: ["AWARENESS", "SCENARIOS", "PYTHON"],
           accentShift: "26% 74%",
         },
         {
           id: "reporting",
           label: "Reporting",
-          caption: "Direct threat-reporting workflow built with Flask",
+          caption: "Direct threat-reporting flow built with Flask",
           keywords: ["FLASK", "RESPONSE", "SAFETY"],
           accentShift: "50% 20%",
         },
@@ -446,39 +440,39 @@ export const PORTFOLIO_DATA = {
       index: "05",
       title: "SatQuery AI",
       subtitle: "Smart India Hackathon",
-      category: "Hackathon Frontend",
+      category: "Hackathon Project",
       tag: "Smart India Hackathon",
       shortDescription:
-        "Contributed to frontend development for a platform supporting natural-language queries over satellite imagery.",
+        "A Smart India Hackathon project allowing users to query satellite imagery using natural language. I contributed to the frontend development.",
       problem:
-        "Interpreting satellite imagery typically requires specialized tooling, making natural-language exploration valuable for faster understanding.",
+        "Working with satellite imagery usually requires specialized tools, making simpler query interfaces useful for exploration.",
       solution:
-        "A platform interface allowing users to explore satellite imagery through natural-language queries developed during Smart India Hackathon.",
+        "Contributed to a frontend interface supporting natural-language queries over satellite imagery during Smart India Hackathon.",
       contribution:
         "Contributed to frontend development for the natural-language satellite query experience.",
       stack: ["Frontend Development"],
-      accentHue: "#9E1824",
+      surfaceTint: "#3A3350",
       plateLabel: "SATELLITE QUERIES",
       previews: [
         {
           id: "overview",
           label: "Overview",
-          caption: "Conversational exploration over satellite imagery",
+          caption: "Natural-language queries over satellite imagery",
           keywords: ["NATURAL LANGUAGE", "IMAGERY", "SIH"],
           accentShift: "78% 22%",
         },
         {
           id: "query-ui",
-          label: "Query Interface",
-          caption: "Frontend designed for clear prompt-to-insight interaction",
+          label: "Interface",
+          caption: "Frontend shaped around clear prompt-driven exploration",
           keywords: ["PROMPTS", "VISUALS", "CLARITY"],
           accentShift: "24% 66%",
         },
         {
           id: "hackathon",
-          label: "Hackathon Build",
-          caption: "Rapidly crafted for Smart India Hackathon",
-          keywords: ["COLLABORATION", "UI", "SPEED"],
+          label: "Collaboration",
+          caption: "Developed as part of Smart India Hackathon",
+          keywords: ["TEAMWORK", "UI", "ITERATION"],
           accentShift: "56% 18%",
         },
       ],
@@ -494,7 +488,7 @@ export const PORTFOLIO_DATA = {
       status: "upcoming",
       statusLabel: "Upcoming",
       focus: "Application Security",
-      note: "Incoming application security engineering role beginning January 2027, focused on secure software practices and modern web applications.",
+      note: "Incoming application security engineering role beginning January 2027, focused on secure software practices and web application security.",
       skills: ["Application Security"],
     },
     {
@@ -505,7 +499,7 @@ export const PORTFOLIO_DATA = {
       status: "upcoming",
       statusLabel: "Upcoming",
       focus: "Cybersecurity",
-      note: "Upcoming cybersecurity internship beginning December 25, 2026, building foundational security awareness and analysis experience.",
+      note: "Upcoming cybersecurity internship beginning December 25, 2026, building practical foundations in security analysis and awareness.",
       skills: ["Cybersecurity"],
     },
     {
@@ -516,7 +510,7 @@ export const PORTFOLIO_DATA = {
       status: "ongoing",
       statusLabel: "Ongoing",
       focus: "Cybersecurity",
-      note: "Ongoing cybersecurity internship exploring practical security principles and defensive workflows.",
+      note: "Ongoing cybersecurity internship exploring core security principles and defensive workflows.",
       skills: ["Cybersecurity"],
     },
     {

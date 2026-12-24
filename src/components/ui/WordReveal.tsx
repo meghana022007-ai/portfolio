@@ -66,7 +66,7 @@ export function WordReveal({
               data-word
               className={cn(
                 "inline-block mr-[0.28em] will-change-[opacity]",
-                isHighlight && "font-expressive text-ivory"
+                isHighlight && "font-expressive text-ink"
               )}
             >
               {word}

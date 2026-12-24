@@ -25,16 +25,16 @@ const fraunces = Fraunces({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#050304",
+  themeColor: "#111116",
   width: "device-width",
   initialScale: 1,
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://meghana-portfolio.vercel.app"),
-  title: "Meghana N — Frontend Developer & CS Undergraduate",
+  metadataBase: new URL("https://portfolio-beige-three-7gh9o4foe1.vercel.app"),
+  title: "Meghana N — Developer, Designer & Security Enthusiast",
   description:
-    "Personal portfolio of Meghana N — Computer Science and Engineering undergraduate focused on frontend development, UI/UX design, accessible interfaces, and application security.",
+    "Hi, I'm Meghana. I'm a Computer Science undergraduate passionate about frontend development, UI/UX design and application security.",
   keywords: [
     "Meghana N",
     "Frontend Developer",
@@ -47,18 +47,18 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Meghana N" }],
   openGraph: {
-    title: "Meghana N — Design with intent. Develop with precision. Build with security.",
+    title: "Meghana N — Developer. Designer. Security enthusiast.",
     description:
-      "Portfolio of Meghana N — Computer Science Undergraduate, Frontend Developer, UI/UX Enthusiast.",
+      "I'm a Computer Science undergraduate passionate about frontend development, UI/UX design and application security.",
     type: "website",
     locale: "en_IN",
     siteName: "Meghana N",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Meghana N — Frontend Developer & CS Undergraduate",
+    title: "Meghana N — Developer. Designer. Security enthusiast.",
     description:
-      "Design with intent. Develop with precision. Build with security.",
+      "I enjoy building digital experiences that are intuitive, accessible and secure.",
   },
 };
 
@@ -72,10 +72,10 @@ export default function RootLayout({
       lang="en"
       className={`${anton.variable} ${interTight.variable} ${fraunces.variable}`}
     >
-      <body className="bg-obsidian text-ivory font-sans antialiased overflow-x-clip">
+      <body className="bg-charcoal text-ink font-sans antialiased overflow-x-clip">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-crimson focus:text-ivory focus:rounded-full focus:text-sm focus:font-medium"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-accent focus:text-charcoal focus:rounded-full focus:text-sm focus:font-semibold"
         >
           Skip to main content
         </a>

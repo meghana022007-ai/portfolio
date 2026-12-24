@@ -24,16 +24,16 @@ const STATUS_STYLES: Record<
   { badge: string; dot: string }
 > = {
   upcoming: {
-    badge: "border-ivory/20 bg-ivory/[0.05] text-ivory/85 border-dashed",
-    dot: "bg-ivory/75 ring-ivory/20",
+    badge: "border-hairline bg-surface/80 text-muted border-dashed",
+    dot: "bg-ink/70 ring-accent/15",
   },
   ongoing: {
-    badge: "border-accent/45 bg-oxblood/55 text-ivory",
-    dot: "bg-accent ring-accent/35",
+    badge: "border-accent/40 bg-accent/15 text-accent",
+    dot: "bg-accent ring-accent/30",
   },
   completed: {
-    badge: "border-ivory/12 bg-surface text-muted",
-    dot: "bg-muted ring-ivory/10",
+    badge: "border-hairline bg-surface text-muted",
+    dot: "bg-subtle ring-hairline",
   },
 };
 
@@ -52,15 +52,15 @@ export function ExperienceSection() {
     <section
       id="experience"
       aria-label="Experience Timeline"
-      className="relative z-[20] w-full py-24 sm:py-32 lg:py-36 px-5 sm:px-8 lg:px-12 bg-obsidian"
+      className="relative z-[20] w-full py-24 sm:py-32 lg:py-36 px-5 sm:px-8 lg:px-12 bg-surface/55"
     >
       <div
         aria-hidden="true"
-        className="mx-auto max-w-[1440px] border-t border-ivory/10 mb-16 sm:mb-20"
+        className="mx-auto max-w-[1440px] border-t border-hairline mb-16 sm:mb-20"
       />
 
       <div className="mx-auto max-w-[1440px] grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14">
-        {/* Left editorial header */}
+        {/* Left header */}
         <div className="lg:col-span-4 lg:sticky lg:top-28 lg:self-start">
           <SectionLabel index="04" label="Experience" />
 
@@ -69,17 +69,17 @@ export function ExperienceSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={REVEAL_VIEWPORT}
             transition={{ duration: 0.7, ease: CINEMATIC_EASE }}
-            className="mt-6 font-editorial-display text-[clamp(2.5rem,4.6vw,4.1rem)] uppercase text-ivory leading-[0.94]"
+            className="mt-6 font-editorial-display text-[clamp(2.5rem,4.6vw,4.1rem)] uppercase text-ink leading-[0.94]"
           >
-            Path in{" "}
+            Professional{" "}
             <span className="font-expressive normal-case text-accent tracking-normal">
-              motion.
+              journey.
             </span>
           </motion.h2>
 
           <p className="mt-4 text-sm text-muted leading-relaxed max-w-sm">
-            Experience spanning application security, cybersecurity, and UI/UX
-            design — from completed work through current and upcoming roles.
+            Learning, contributing and growing through practical industry
+            experience.
           </p>
 
           {/* Filter pills */}
@@ -98,8 +98,8 @@ export function ExperienceSection() {
                   className={cn(
                     "relative px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide border transition-colors cursor-pointer",
                     active
-                      ? "text-ivory border-accent/60"
-                      : "text-muted hover:text-ivory border-ivory/12 hover:border-ivory/25"
+                      ? "text-charcoal border-accent font-semibold"
+                      : "text-muted hover:text-ink border-hairline hover:border-accent/35"
                   )}
                 >
                   {active && (
@@ -110,7 +110,7 @@ export function ExperienceSection() {
                         stiffness: 380,
                         damping: 32,
                       }}
-                      className="absolute inset-0 rounded-full bg-oxblood/70 -z-10"
+                      className="absolute inset-0 rounded-full bg-accent -z-10"
                     />
                   )}
                   {f.label}
@@ -122,10 +122,9 @@ export function ExperienceSection() {
 
         {/* Right vertical timeline */}
         <div className="lg:col-span-8 relative">
-          {/* Vertical hairline rail */}
           <div
             aria-hidden="true"
-            className="absolute left-[11px] top-3 bottom-3 w-px bg-gradient-to-b from-accent/60 via-ivory/18 to-transparent"
+            className="absolute left-[11px] top-3 bottom-3 w-px bg-gradient-to-b from-accent/55 via-accent/18 to-transparent"
           />
 
           <div className="flex flex-col gap-5">
@@ -143,7 +142,6 @@ export function ExperienceSection() {
                     transition={{ duration: 0.4, ease: CINEMATIC_EASE }}
                     className="relative pl-10"
                   >
-                    {/* Node dot */}
                     <span
                       aria-hidden="true"
                       className={cn(
@@ -157,15 +155,13 @@ export function ExperienceSection() {
                       className={cn(
                         "rounded-2xl border transition-colors duration-300 overflow-hidden",
                         isOpen
-                          ? "bg-surface-elevated/90 border-ivory/20"
-                          : "bg-surface/55 border-ivory/10 hover:border-ivory/20"
+                          ? "bg-card/90 border-accent/30"
+                          : "bg-card/45 border-hairline hover:border-accent/25"
                       )}
                     >
                       <button
                         type="button"
-                        onClick={() =>
-                          setExpandedId(isOpen ? "" : item.id)
-                        }
+                        onClick={() => setExpandedId(isOpen ? "" : item.id)}
                         aria-expanded={isOpen}
                         className="w-full text-left p-5 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 cursor-pointer"
                       >
@@ -186,21 +182,24 @@ export function ExperienceSection() {
                               {item.statusLabel}
                             </span>
                             <span className="inline-flex items-center gap-1.5 text-xs text-muted">
-                              <Calendar className="w-3 h-3 text-accent/80" aria-hidden="true" />
+                              <Calendar
+                                className="w-3 h-3 text-accent/80"
+                                aria-hidden="true"
+                              />
                               {item.duration}
                             </span>
                           </div>
 
-                          <h3 className="text-xl sm:text-2xl font-semibold text-ivory tracking-tight">
+                          <h3 className="text-xl sm:text-2xl font-semibold text-ink tracking-tight">
                             {item.organization}
                           </h3>
-                          <p className="text-sm text-ivory/80 mt-0.5">
+                          <p className="text-sm text-ink/80 mt-0.5">
                             {item.role}
                           </p>
                         </div>
 
                         <div className="flex items-center gap-3 self-start sm:self-center shrink-0">
-                          <span className="hidden md:inline-block text-[11px] uppercase tracking-[0.18em] text-subtle">
+                          <span className="hidden md:inline-block text-[11px] uppercase tracking-[0.18em] text-muted">
                             {item.focus}
                           </span>
                           <ChevronDown
@@ -222,7 +221,7 @@ export function ExperienceSection() {
                             transition={{ duration: 0.32, ease: CINEMATIC_EASE }}
                             className="overflow-hidden"
                           >
-                            <div className="px-5 sm:px-7 pb-6 pt-0 border-t border-ivory/[0.08]">
+                            <div className="px-5 sm:px-7 pb-6 pt-0 border-t border-hairline">
                               <p className="pt-4 text-sm text-muted leading-relaxed">
                                 {item.note}
                               </p>
@@ -230,7 +229,7 @@ export function ExperienceSection() {
                                 {item.skills.map((skill) => (
                                   <span
                                     key={skill}
-                                    className="px-3 py-1 rounded-full text-[11px] font-medium bg-ivory/[0.05] border border-ivory/12 text-ivory/85"
+                                    className="px-3 py-1 rounded-full text-[11px] font-medium bg-surface border border-hairline text-ink/90"
                                   >
                                     {skill}
                                   </span>

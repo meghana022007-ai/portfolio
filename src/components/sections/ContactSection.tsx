@@ -15,7 +15,12 @@ import {
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { MagneticButton } from "@/components/ui/MagneticButton";
-import { CINEMATIC_EASE, isTouchDevice, prefersReducedMotion, REVEAL_VIEWPORT } from "@/lib/motion";
+import {
+  CINEMATIC_EASE,
+  isTouchDevice,
+  prefersReducedMotion,
+  REVEAL_VIEWPORT,
+} from "@/lib/motion";
 
 export function ContactSection() {
   const [copied, setCopied] = useState(false);
@@ -37,7 +42,7 @@ export function ContactSection() {
       const ny = (e.clientY / window.innerHeight - 0.5) * 2;
       qX(nx * 10);
       qY(ny * 6);
-      qRotY(nx * 2.8);
+      qRotY(nx * 2.4);
     };
     const onLeave = () => {
       qX(0);
@@ -59,7 +64,7 @@ export function ContactSection() {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2200);
     } catch {
-      // Fallback: let mailto still work cleanly
+      // mailto fallback remains available
     }
   };
 
@@ -67,25 +72,25 @@ export function ContactSection() {
     <section
       id="contact"
       aria-label="Contact"
-      className="relative z-[20] w-full pt-24 sm:pt-32 lg:pt-36 pb-16 px-5 sm:px-8 lg:px-12 overflow-hidden"
+      className="relative z-[20] w-full pt-24 sm:pt-32 lg:pt-36 pb-16 px-5 sm:px-8 lg:px-12 overflow-hidden bg-surface/45"
     >
-      {/* Dramatic closing oxblood radial atmosphere */}
+      {/* Subtle desaturated lavender closing ambient wash */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0"
         style={{
           background:
-            "radial-gradient(ellipse 62% 58% at 74% 62%, rgba(140, 15, 26, 0.30) 0%, rgba(110, 10, 18, 0.14) 42%, rgba(5, 3, 4, 0) 76%)",
+            "radial-gradient(ellipse 62% 58% at 74% 62%, rgba(169, 155, 203, 0.12) 0%, rgba(28, 25, 40, 0.36) 44%, rgba(17, 17, 22, 0) 76%)",
         }}
       />
 
       <div
         aria-hidden="true"
-        className="relative z-10 mx-auto max-w-[1440px] border-t border-ivory/10 mb-16 sm:mb-20"
+        className="relative z-10 mx-auto max-w-[1440px] border-t border-hairline mb-16 sm:mb-20"
       />
 
       <div className="relative z-10 mx-auto max-w-[1440px] grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-end">
-        {/* Left: Oversized headline + contact actions */}
+        {/* Left: heading & contact links */}
         <div className="lg:col-span-7">
           <SectionLabel index="06" label="Contact" />
 
@@ -94,11 +99,11 @@ export function ContactSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={REVEAL_VIEWPORT}
             transition={{ duration: 0.75, ease: CINEMATIC_EASE }}
-            className="mt-6 font-editorial-display text-[clamp(3.1rem,7.2vw,6.8rem)] uppercase text-ivory leading-[0.9]"
+            className="mt-6 font-editorial-display text-[clamp(3.2rem,7.2vw,6.6rem)] uppercase text-ink leading-[0.9]"
           >
-            Let&apos;s build something{" "}
+            Let&apos;s{" "}
             <span className="font-expressive normal-case text-accent tracking-normal">
-              meaningful.
+              connect.
             </span>
           </motion.h2>
 
@@ -106,7 +111,6 @@ export function ContactSection() {
             {PORTFOLIO_DATA.contact.availabilityNote}
           </p>
 
-          {/* Primary email bar */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -116,7 +120,7 @@ export function ContactSection() {
           >
             <MagneticButton
               href={`mailto:${PORTFOLIO_DATA.contact.email}`}
-              className="px-6 py-3.5 rounded-full bg-crimson hover:bg-accent text-ivory text-sm font-medium tracking-wide shadow-[0_14px_34px_rgba(140,15,26,0.38)]"
+              className="px-6 py-3.5 rounded-full bg-accent hover:bg-accent-hover text-charcoal text-sm font-semibold tracking-wide shadow-[0_12px_30px_rgba(169,155,203,0.18)]"
             >
               <Mail className="w-4 h-4" aria-hidden="true" />
               <span>{PORTFOLIO_DATA.contact.email}</span>
@@ -127,7 +131,7 @@ export function ContactSection() {
               type="button"
               onClick={handleCopyEmail}
               aria-label="Copy email address"
-              className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full border border-ivory/20 hover:border-ivory/45 bg-surface/65 text-ivory text-sm font-medium transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full border border-hairline hover:border-accent/45 bg-card/70 text-ink text-sm font-medium transition-colors cursor-pointer"
             >
               {copied ? (
                 <>
@@ -143,20 +147,19 @@ export function ContactSection() {
             </button>
           </motion.div>
 
-          {/* Social & document links */}
-          <div className="mt-10 pt-8 border-t border-ivory/12 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl">
+          <div className="mt-10 pt-8 border-t border-hairline grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl">
             <a
               href={PORTFOLIO_DATA.contact.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center justify-between p-4 rounded-2xl border border-ivory/12 hover:border-accent/50 bg-surface/50 hover:bg-surface-elevated transition-all"
+              className="group flex items-center justify-between p-4 rounded-2xl border border-hairline hover:border-accent/45 bg-card/55 hover:bg-card transition-all"
             >
               <div className="flex items-center gap-3">
                 <Linkedin className="w-4 h-4 text-accent" aria-hidden="true" />
-                <span className="text-sm font-medium text-ivory">LinkedIn</span>
+                <span className="text-sm font-medium text-ink">LinkedIn</span>
               </div>
               <ArrowUpRight
-                className="w-4 h-4 text-muted group-hover:text-ivory group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+                className="w-4 h-4 text-muted group-hover:text-ink group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
                 aria-hidden="true"
               />
             </a>
@@ -165,14 +168,14 @@ export function ContactSection() {
               href={PORTFOLIO_DATA.contact.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center justify-between p-4 rounded-2xl border border-ivory/12 hover:border-accent/50 bg-surface/50 hover:bg-surface-elevated transition-all"
+              className="group flex items-center justify-between p-4 rounded-2xl border border-hairline hover:border-accent/45 bg-card/55 hover:bg-card transition-all"
             >
               <div className="flex items-center gap-3">
                 <Github className="w-4 h-4 text-accent" aria-hidden="true" />
-                <span className="text-sm font-medium text-ivory">GitHub</span>
+                <span className="text-sm font-medium text-ink">GitHub</span>
               </div>
               <ArrowUpRight
-                className="w-4 h-4 text-muted group-hover:text-ivory group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+                className="w-4 h-4 text-muted group-hover:text-ink group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
                 aria-hidden="true"
               />
             </a>
@@ -180,33 +183,32 @@ export function ContactSection() {
             <a
               href={PORTFOLIO_DATA.contact.resumePath}
               download="Meghana-N-Resume.pdf"
-              className="group flex items-center justify-between p-4 rounded-2xl border border-ivory/12 hover:border-accent/50 bg-surface/50 hover:bg-surface-elevated transition-all"
+              className="group flex items-center justify-between p-4 rounded-2xl border border-hairline hover:border-accent/45 bg-card/55 hover:bg-card transition-all"
             >
               <div className="flex items-center gap-3">
                 <FileDown className="w-4 h-4 text-accent" aria-hidden="true" />
-                <span className="text-sm font-medium text-ivory">Resume</span>
+                <span className="text-sm font-medium text-ink">Résumé</span>
               </div>
               <ArrowUpRight
-                className="w-4 h-4 text-muted group-hover:text-ivory group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+                className="w-4 h-4 text-muted group-hover:text-ink group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
                 aria-hidden="true"
               />
             </a>
           </div>
         </div>
 
-        {/* Right: Refined full-body character composition */}
+        {/* Right: full-body portrait composition */}
         <div
           className="lg:col-span-5 relative flex justify-center lg:justify-end items-end"
           style={{ perspective: "1200px" }}
         >
-          {/* Ambient halo behind full-body closing portrait */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute bottom-10 w-[340px] sm:w-[400px] h-[520px] rounded-full"
             style={{
               background:
-                "radial-gradient(ellipse at 54% 40%, rgba(179, 32, 44, 0.34) 0%, rgba(110, 10, 18, 0.22) 42%, transparent 72%)",
-              filter: "blur(36px)",
+                "radial-gradient(ellipse at 54% 40%, rgba(169, 155, 203, 0.14) 0%, rgba(41, 37, 54, 0.24) 44%, transparent 74%)",
+              filter: "blur(42px)",
             }}
           />
 
@@ -221,25 +223,23 @@ export function ContactSection() {
               aspectRatio: "941 / 1671",
             }}
           >
-            {/* Grounded floor contact shadow */}
             <div
               aria-hidden="true"
               className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[58%] h-6 rounded-[100%]"
               style={{
                 background:
-                  "radial-gradient(ellipse at center, rgba(0, 0, 0, 0.88) 0%, rgba(5, 3, 4, 0.4) 55%, transparent 100%)",
+                  "radial-gradient(ellipse at center, rgba(6, 5, 10, 0.85) 0%, rgba(17, 17, 22, 0.4) 55%, transparent 100%)",
                 filter: "blur(6px)",
               }}
             />
 
             <div
               ref={portraitRef}
-              className="relative w-full h-full will-change-transform"
-              style={{ transformStyle: "preserve-3d" }}
+              className="relative w-full h-full"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/character-cutout-v3.webp"
+                src="/character-cutout-v5.webp"
                 alt="Full-body studio portrait of Meghana N"
                 width={941}
                 height={1671}

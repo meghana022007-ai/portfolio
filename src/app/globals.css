@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-obsidian: #050304;
-  --color-surface: #0b0708;
-  --color-surface-elevated: #120b0d;
-  --color-oxblood: #6e0a12;
-  --color-crimson: #8c0f1a;
-  --color-accent: #b3202c;
-  --color-ivory: #ede6df;
-  --color-muted: #a69b93;
-  --color-subtle: #6e635c;
-  --color-hairline: rgba(237, 230, 223, 0.12);
+  --color-charcoal: #111116;
+  --color-surface: #1c1928;
+  --color-card: #292536;
+  --color-accent: #a99bcb;
+  --color-accent-hover: #bdb1db;
+  --color-accent-soft: #2e2842;
+  --color-ink: #f5f3fa;
+  --color-muted: #b5b0c2;
+  --color-subtle: #898299;
+  --color-hairline: rgba(169, 155, 203, 0.15);
 
   --font-display: var(--font-anton), "Anton", Impact, sans-serif;
   --font-sans: var(--font-inter-tight), "Inter Tight", system-ui, sans-serif;
@@ -19,16 +19,18 @@
 
 :root {
   color-scheme: dark;
-  --bg-obsidian: #050304;
-  --bg-oxblood: #6e0a12;
-  --bg-crimson: #8c0f1a;
-  --accent-red: #b3202c;
-  --text-primary: #ede6df;
-  --text-secondary: #a69b93;
+  --bg-primary: #111116;
+  --bg-secondary: #1c1928;
+  --bg-card: #292536;
+  --accent-primary: #a99bcb;
+  --text-primary: #f5f3fa;
+  --text-secondary: #b5b0c2;
+  --border-subtle: rgba(169, 155, 203, 0.15);
+  --glow-ambient: rgba(169, 155, 203, 0.12);
 }
 
 html {
-  background-color: var(--bg-obsidian);
+  background-color: var(--bg-primary);
   color: var(--text-primary);
   font-family: var(--font-inter-tight), "Inter Tight", system-ui, sans-serif;
   scroll-behavior: auto;
@@ -36,7 +38,7 @@ html {
 }
 
 body {
-  background-color: var(--bg-obsidian);
+  background-color: var(--bg-primary);
   color: var(--text-primary);
   min-height: 100svh;
   overflow-x: clip;
@@ -45,13 +47,13 @@ body {
 }
 
 ::selection {
-  background-color: #8c0f1a;
-  color: #ede6df;
+  background-color: #a99bcb;
+  color: #111116;
 }
 
 /* Accessible focus ring */
 :focus-visible {
-  outline: 2px solid #b3202c;
+  outline: 2px solid #a99bcb;
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -74,7 +76,7 @@ html.lenis body {
   overflow: clip;
 }
 
-/* Seamless edge masking for the studio portrait so dark backdrop melts into #050304 */
+/* Seamless edge masking helpers */
 .character-mask-hero {
   -webkit-mask-image:
     radial-gradient(ellipse 76% 88% at 50% 48%, #000 58%, rgba(0, 0, 0, 0.85) 74%, transparent 100%),
@@ -110,21 +112,20 @@ html.lenis body {
   font-weight: 700;
 }
 
-/* Subtle glass panel */
+/* Subtle charcoal glass card surface */
 .glass-panel {
-  background: rgba(14, 8, 10, 0.62);
+  background: rgba(41, 37, 54, 0.68);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(237, 230, 223, 0.11);
+  border: 1px solid rgba(169, 155, 203, 0.15);
 }
 
-/* Subtle CSS grain texture */
+/* Subtle CSS film grain texture */
 .film-grain {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
   background-size: 200px 200px;
 }
 
-/* Hide scrollbars inside horizontal inner regions where needed */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }

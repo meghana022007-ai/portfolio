@@ -49,7 +49,10 @@ export function Navbar() {
     if (!target) return;
 
     if (window.__lenis) {
-      window.__lenis.scrollTo(target, { offset: 0, duration: 1.15 });
+      window.__lenis.scrollTo(target, {
+        offset: id === "hero" || id === "projects" ? 0 : -16,
+        duration: 1.15,
+      });
     } else {
       target.scrollIntoView({ behavior: "smooth" });
     }
@@ -67,8 +70,8 @@ export function Navbar() {
           className={cn(
             "pointer-events-auto mx-auto max-w-[1440px] flex items-center justify-between rounded-full px-4 sm:px-5 h-12 sm:h-13 transition-all duration-500",
             scrolled
-              ? "glass-panel shadow-[0_12px_40px_rgba(0,0,0,0.45)]"
-              : "bg-obsidian/35 backdrop-blur-md border border-ivory/10"
+              ? "bg-charcoal/92 backdrop-blur-xl border border-hairline shadow-[0_14px_44px_rgba(0,0,0,0.52)]"
+              : "bg-charcoal/60 backdrop-blur-md border border-hairline"
           )}
         >
           {/* Wordmark */}
@@ -81,7 +84,7 @@ export function Navbar() {
             className="inline-flex items-center gap-2 group"
             aria-label="Meghana N — back to top"
           >
-            <span className="font-editorial-display text-lg tracking-wider text-ivory">
+            <span className="font-editorial-display text-lg tracking-wider text-ink">
               MEGHANA
             </span>
             <span className="w-1.5 h-1.5 rounded-full bg-accent transition-transform duration-300 group-hover:scale-125" />
@@ -104,9 +107,7 @@ export function Navbar() {
                   }}
                   className={cn(
                     "relative px-3.5 py-1.5 text-[13px] font-medium tracking-wide rounded-full transition-colors duration-250 whitespace-nowrap",
-                    isActive
-                      ? "text-ivory"
-                      : "text-muted hover:text-ivory"
+                    isActive ? "text-ink" : "text-muted hover:text-ink"
                   )}
                 >
                   {isActive && (
@@ -117,7 +118,7 @@ export function Navbar() {
                         stiffness: 380,
                         damping: 32,
                       }}
-                      className="absolute inset-0 rounded-full bg-ivory/10 border border-ivory/15 -z-10"
+                      className="absolute inset-0 rounded-full bg-accent/15 border border-accent/25 -z-10"
                     />
                   )}
                   {item.label}
@@ -131,9 +132,9 @@ export function Navbar() {
             <a
               href={PORTFOLIO_DATA.contact.resumePath}
               download="Meghana-N-Resume.pdf"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-crimson/85 hover:bg-accent text-ivory text-[12px] font-medium tracking-wide transition-colors duration-250 whitespace-nowrap"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-accent hover:bg-accent-hover text-charcoal text-[12px] font-semibold tracking-wide transition-colors duration-250 whitespace-nowrap"
             >
-              <span>Resume</span>
+              <span>Résumé</span>
               <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
             </a>
 
@@ -142,7 +143,7 @@ export function Navbar() {
               onClick={() => setMenuOpen((v) => !v)}
               aria-expanded={menuOpen}
               aria-label={menuOpen ? "Close menu" : "Open menu"}
-              className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border border-ivory/15 text-ivory hover:bg-ivory/10 transition-colors cursor-pointer"
+              className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border border-hairline text-ink hover:bg-accent/10 transition-colors cursor-pointer"
             >
               {menuOpen ? (
                 <X className="w-4 h-4" aria-hidden="true" />
@@ -162,7 +163,7 @@ export function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-[45] bg-obsidian/96 backdrop-blur-xl lg:hidden flex flex-col justify-between p-6 pt-24 pb-10"
+            className="fixed inset-0 z-[45] bg-charcoal/96 backdrop-blur-xl lg:hidden flex flex-col justify-between p-6 pt-24 pb-10"
             role="dialog"
             aria-modal="true"
             aria-label="Mobile navigation menu"
@@ -171,7 +172,7 @@ export function Navbar() {
               type="button"
               onClick={() => setMenuOpen(false)}
               aria-label="Close navigation menu"
-              className="fixed top-5 right-5 inline-flex items-center justify-center w-10 h-10 rounded-full border border-ivory/20 text-ivory cursor-pointer"
+              className="fixed top-5 right-5 inline-flex items-center justify-center w-10 h-10 rounded-full border border-hairline text-ink cursor-pointer"
             >
               <X className="w-5 h-5" aria-hidden="true" />
             </button>
@@ -193,8 +194,8 @@ export function Navbar() {
                     scrollToSection(item.id);
                   }}
                   className={cn(
-                    "flex items-baseline gap-4 py-2 border-b border-ivory/10",
-                    activeId === item.id ? "text-ivory" : "text-muted"
+                    "flex items-baseline gap-4 py-2 border-b border-hairline",
+                    activeId === item.id ? "text-ink" : "text-muted"
                   )}
                 >
                   <span className="text-xs tracking-[0.2em] text-accent">
@@ -211,9 +212,9 @@ export function Navbar() {
               <a
                 href={PORTFOLIO_DATA.contact.resumePath}
                 download="Meghana-N-Resume.pdf"
-                className="inline-flex items-center justify-center gap-2 w-full py-3.5 rounded-full bg-crimson hover:bg-accent text-ivory text-sm font-medium tracking-wide transition-colors"
+                className="inline-flex items-center justify-center gap-2 w-full py-3.5 rounded-full bg-accent hover:bg-accent-hover text-charcoal text-sm font-semibold tracking-wide transition-colors"
               >
-                <span>Download Resume</span>
+                <span>View résumé</span>
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
               </a>
               <p className="text-xs text-muted text-center tracking-wide">

@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "Meghana N — Frontend Developer & CS Undergraduate";
+export const alt = "Meghana N — Developer. Designer. Security enthusiast.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -17,8 +17,8 @@ export default function OpenGraphImage() {
           justifyContent: "space-between",
           padding: "72px 84px",
           background:
-            "radial-gradient(circle at 75% 35%, #6E0A12 0%, #240407 42%, #050304 82%)",
-          color: "#EDE6DF",
+            "radial-gradient(circle at 75% 35%, #292536 0%, #1C1928 48%, #111116 86%)",
+          color: "#F5F3FA",
           fontFamily: "sans-serif",
         }}
       >
@@ -30,10 +30,10 @@ export default function OpenGraphImage() {
             fontSize: 20,
             letterSpacing: "0.22em",
             textTransform: "uppercase",
-            color: "#A69B93",
+            color: "#B5B0C2",
           }}
         >
-          <span>Meghana N</span>
+          <span>Hi, I&apos;m Meghana.</span>
           <span>Chennai, India</span>
         </div>
 
@@ -44,38 +44,37 @@ export default function OpenGraphImage() {
               fontWeight: 900,
               letterSpacing: "-0.03em",
               lineHeight: 0.9,
-              color: "#EDE6DF",
+              color: "#F5F3FA",
             }}
           >
             MEGHANA
           </div>
           <div
             style={{
-              fontSize: 32,
+              fontSize: 34,
               fontStyle: "italic",
-              color: "#EDE6DF",
-              opacity: 0.9,
+              color: "#A99BCB",
             }}
           >
-            Design with intent. Develop with precision. Build with security.
+            Developer. Designer. Security enthusiast.
           </div>
         </div>
 
         <div
           style={{
             display: "flex",
-            gap: "28px",
+            gap: "24px",
             fontSize: 20,
-            color: "#A69B93",
-            borderTop: "1px solid rgba(237,230,223,0.16)",
+            color: "#B5B0C2",
+            borderTop: "1px solid rgba(169,155,203,0.22)",
             paddingTop: "24px",
           }}
         >
-          <span>Computer Science Undergraduate</span>
-          <span style={{ color: "#B3202C" }}>/</span>
-          <span>Frontend Developer</span>
-          <span style={{ color: "#B3202C" }}>/</span>
-          <span>UI/UX Enthusiast</span>
+          <span>Frontend Development</span>
+          <span style={{ color: "#A99BCB" }}>/</span>
+          <span>UI/UX Design</span>
+          <span style={{ color: "#A99BCB" }}>/</span>
+          <span>Application Security</span>
         </div>
       </div>
     ),
