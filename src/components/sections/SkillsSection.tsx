@@ -1,217 +1,358 @@
 "use client";
 
-import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import {
-  Code2,
-  Database,
-  Layout,
-  Palette,
-  Wrench,
-  ArrowUpRight,
-} from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 import { SectionLabel } from "@/components/ui/SectionLabel";
+import { TechLogo } from "@/components/ui/TechLogo";
 import { cn } from "@/lib/cn";
-import { CINEMATIC_EASE, REVEAL_VIEWPORT } from "@/lib/motion";
+import {
+  CINEMATIC_EASE,
+  prefersReducedMotion,
+  SNAP_SPRING,
+} from "@/lib/motion";
 
-const CATEGORY_ICONS: Record<
-  string,
-  React.ComponentType<{ className?: string }>
-> = {
-  frontend: Layout,
-  programming: Code2,
-  backend: Database,
-  design: Palette,
-  tools: Wrench,
-};
+gsap.registerPlugin(ScrollTrigger);
+
+/**
+ * Adaptive grid layout based on item count so no category leaves an awkward empty slot:
+ * - 2 items: balanced 2-column row
+ * - 3 items: balanced 3-column row
+ * - 5 items: 6-column track (3 items on row 1, 2 wider balanced items on row 2)
+ * - fallback: clean 2-column grid
+ */
+function getGridClass(count: number) {
+  if (count === 2) return "grid-cols-1 sm:grid-cols-2";
+  if (count === 3) return "grid-cols-1 sm:grid-cols-3";
+  if (count === 5) return "grid-cols-1 sm:grid-cols-6";
+  return "grid-cols-1 sm:grid-cols-2";
+}
+
+function getItemSpanClass(count: number, idx: number) {
+  if (count === 5) {
+    return idx < 3 ? "sm:col-span-2" : "sm:col-span-3";
+  }
+  return "";
+}
 
 export function SkillsSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const reduceMotion = useReducedMotion();
   const [activeId, setActiveId] = useState<string>(
     PORTFOLIO_DATA.skillCategories[0].id
   );
 
-  const activeCategory =
-    PORTFOLIO_DATA.skillCategories.find((c) => c.id === activeId) ??
-    PORTFOLIO_DATA.skillCategories[0];
+  const categories = PORTFOLIO_DATA.skillCategories;
+  const activeIndex = Math.max(
+    0,
+    categories.findIndex((c) => c.id === activeId)
+  );
+  const activeCategory = categories[activeIndex];
+  const itemCount = activeCategory.items.length;
 
-  const ActiveIcon = CATEGORY_ICONS[activeCategory.id] ?? Code2;
+  const relatedProjects = activeCategory.relatedProjects
+    .map((pid) => PORTFOLIO_DATA.projects.find((p) => p.id === pid))
+    .filter((p): p is (typeof PORTFOLIO_DATA.projects)[number] => Boolean(p));
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section || prefersReducedMotion()) return;
+
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({
+        defaults: { ease: "power3.out" },
+        scrollTrigger: {
+          trigger: section,
+          start: "top 80%",
+          once: true,
+        },
+      });
+
+      tl.from("[data-skills-label]", { opacity: 0, y: 12, duration: 0.42 })
+        .from(
+          "[data-skills-heading]",
+          {
+            clipPath: "inset(0% 0% 100% 0%)",
+            y: 22,
+            duration: 0.7,
+            ease: "power4.out",
+            clearProps: "clipPath",
+          },
+          0.08
+        )
+        .from(
+          "[data-skills-sub]",
+          { opacity: 0, y: 14, duration: 0.48 },
+          0.2
+        )
+        .from(
+          "[data-skills-nav-item]",
+          { opacity: 0, x: -12, duration: 0.4, stagger: 0.045 },
+          0.26
+        )
+        .from(
+          "[data-skills-panel]",
+          { opacity: 0, y: 16, duration: 0.5 },
+          0.32
+        );
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  // Accessible arrow / Home / End keyboard navigation
+  const handleTabKeyDown = (
+    e: React.KeyboardEvent<HTMLButtonElement>,
+    idx: number
+  ) => {
+    const total = categories.length;
+    let nextIdx: number | null = null;
+    if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+      nextIdx = (idx + 1) % total;
+    } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+      nextIdx = (idx - 1 + total) % total;
+    } else if (e.key === "Home") {
+      nextIdx = 0;
+    } else if (e.key === "End") {
+      nextIdx = total - 1;
+    }
+
+    if (nextIdx !== null) {
+      e.preventDefault();
+      setActiveId(categories[nextIdx].id);
+      tabRefs.current[nextIdx]?.focus();
+    }
+  };
 
   return (
     <section
+      ref={sectionRef}
       id="skills"
-      aria-label="Technical Skills"
-      className="relative z-[20] w-full py-24 sm:py-32 lg:py-36 px-5 sm:px-8 lg:px-12 bg-surface/55"
+      aria-label="Technical Expertise"
+      className="relative z-[20] w-full bg-surface py-18 sm:py-24 lg:py-28 px-5 sm:px-8 lg:px-12"
     >
       <div
         aria-hidden="true"
-        className="mx-auto max-w-[1440px] border-t border-hairline mb-16 sm:mb-20"
+        className="mx-auto max-w-[1440px] border-t border-hairline mb-12 sm:mb-16"
       />
 
       <div className="mx-auto max-w-[1440px]">
-        {/* Header weighted left so right-side CharacterStage anchors cleanly */}
-        <div className="max-w-3xl">
-          <SectionLabel index="02" label="Skills" />
+        {/* Distinctive single-voice section heading (no repeated uppercase + lavender italic formula) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end">
+          <div className="lg:col-span-7">
+            <div data-skills-label>
+              <SectionLabel index="02" label="TECHNICAL EXPERTISE" />
+            </div>
 
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={REVEAL_VIEWPORT}
-            transition={{ duration: 0.7, ease: CINEMATIC_EASE }}
-            className="mt-6 font-editorial-display text-[clamp(2.6rem,5.5vw,4.8rem)] uppercase text-ink leading-[0.94]"
+            <h2
+              data-skills-heading
+              className="mt-5 font-editorial-display uppercase text-[clamp(2.8rem,5.8vw,5.1rem)] text-ink leading-[0.92] tracking-[-0.01em]"
+            >
+              MY TECHNICAL TOOLKIT.
+            </h2>
+          </div>
+
+          <p
+            data-skills-sub
+            className="lg:col-span-5 text-[15px] sm:text-base text-muted leading-[1.68] max-w-md lg:justify-self-end lg:pb-1.5"
           >
-            My technical{" "}
-            <span className="font-expressive normal-case text-accent tracking-normal">
-              toolkit.
-            </span>
-          </motion.h2>
-
-          <p className="mt-4 text-sm sm:text-base text-muted leading-relaxed max-w-xl">
-            The technologies and tools I use to design, develop and explore
-            digital solutions.
+            The technologies behind my projects, experiments and digital
+            experiences.
           </p>
         </div>
 
-        {/* Interactive showcase */}
-        <div className="mt-12 lg:max-w-[66%] xl:max-w-[68%]">
+        {/* Asymmetric editorial exhibition: left index navigation (~33%) / right large-logo showcase (~67%) */}
+        <div className="mt-12 sm:mt-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          {/* Left column: clean typographic index navigation (no bulky filled pill buttons) */}
           <div
             role="tablist"
             aria-label="Skill categories"
-            className="flex flex-wrap gap-2 mb-8"
+            aria-orientation="vertical"
+            className="lg:col-span-4 flex lg:flex-col overflow-x-auto no-scrollbar gap-5 lg:gap-0 border-b lg:border-b-0 lg:border-t border-hairline -mx-5 px-5 sm:-mx-8 sm:px-8 lg:mx-0 lg:px-0"
           >
-            {PORTFOLIO_DATA.skillCategories.map((cat) => {
-              const Icon = CATEGORY_ICONS[cat.id] ?? Code2;
+            {categories.map((cat, idx) => {
               const isSelected = cat.id === activeCategory.id;
               return (
                 <button
                   key={cat.id}
+                  ref={(el) => {
+                    tabRefs.current[idx] = el;
+                  }}
+                  data-skills-nav-item
                   role="tab"
                   type="button"
-                  id={`tab-${cat.id}`}
+                  id={`skill-tab-${cat.id}`}
                   aria-selected={isSelected}
-                  aria-controls={`panel-${cat.id}`}
+                  aria-controls={`skill-panel-${cat.id}`}
+                  tabIndex={isSelected ? 0 : -1}
                   onClick={() => setActiveId(cat.id)}
+                  onKeyDown={(e) => handleTabKeyDown(e, idx)}
                   className={cn(
-                    "relative inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-[13px] font-medium tracking-wide transition-colors duration-250 cursor-pointer border",
+                    "relative shrink-0 lg:shrink lg:w-full text-left flex items-center justify-between gap-4 min-h-[44px] py-3 lg:py-5 lg:border-b lg:border-hairline transition-colors duration-200 cursor-pointer group focus-visible:outline-accent",
                     isSelected
-                      ? "text-charcoal border-accent font-semibold"
-                      : "text-muted hover:text-ink border-hairline hover:border-accent/35 bg-card/55"
+                      ? "text-ink"
+                      : "text-muted hover:text-ink"
                   )}
                 >
+                  {/* Animated active indicator — underline on mobile, vertical rail on desktop */}
                   {isSelected && (
-                    <motion.span
-                      layoutId="skills-active-pill"
-                      transition={{
-                        type: "spring",
-                        stiffness: 360,
-                        damping: 30,
-                      }}
-                      className="absolute inset-0 rounded-full bg-accent -z-10"
-                    />
+                    <>
+                      <motion.span
+                        layoutId="skills-desktop-rail"
+                        transition={SNAP_SPRING}
+                        aria-hidden="true"
+                        className="hidden lg:block absolute -left-4 top-1/2 -translate-y-1/2 w-[2px] h-8 bg-accent rounded-full"
+                      />
+                      <motion.span
+                        layoutId="skills-mobile-underline"
+                        transition={SNAP_SPRING}
+                        aria-hidden="true"
+                        className="lg:hidden absolute left-0 right-0 bottom-0 h-[2px] bg-accent rounded-full"
+                      />
+                    </>
                   )}
-                  <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  <span className="hidden sm:inline">{cat.label}</span>
-                  <span className="sm:hidden">{cat.shortLabel}</span>
+
+                  <span className="flex items-baseline gap-3.5 lg:gap-4 min-w-0">
+                    <span
+                      className={cn(
+                        "text-xs font-medium tracking-[0.14em] tabular-nums shrink-0 transition-colors",
+                        isSelected
+                          ? "text-accent"
+                          : "text-subtle group-hover:text-accent/80"
+                      )}
+                    >
+                      {cat.index}
+                    </span>
+                    <span
+                      className={cn(
+                        "text-[14px] lg:text-[17px] tracking-[-0.01em] whitespace-nowrap lg:whitespace-normal transition-colors",
+                        isSelected ? "font-semibold" : "font-medium"
+                      )}
+                    >
+                      <span className="lg:hidden">{cat.shortLabel}</span>
+                      <span className="hidden lg:inline">{cat.label}</span>
+                    </span>
+                  </span>
+
+                  <ArrowRight
+                    className={cn(
+                      "hidden lg:block w-4 h-4 shrink-0 transition-all duration-200",
+                      isSelected
+                        ? "text-accent translate-x-0 opacity-100"
+                        : "text-subtle -translate-x-1 opacity-0 group-hover:opacity-65 group-hover:translate-x-0"
+                    )}
+                    aria-hidden="true"
+                  />
                 </button>
               );
             })}
           </div>
 
-          <div className="glass-panel rounded-3xl p-6 sm:p-8 lg:p-10 relative overflow-hidden">
-            {/* Subtle lavender ambient corner wash */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-24 -right-24 w-64 h-64 rounded-full"
-              style={{
-                background:
-                  "radial-gradient(circle, rgba(169, 155, 203, 0.12) 0%, transparent 72%)",
-                filter: "blur(28px)",
-              }}
-            />
-
-            <AnimatePresence mode="wait">
+          {/* Right column: bold editorial heading + large bare SVG logo showcase + clean project links */}
+          <div data-skills-panel className="lg:col-span-8 min-h-[380px] lg:min-h-[520px]">
+            <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={activeCategory.id}
                 role="tabpanel"
-                id={`panel-${activeCategory.id}`}
-                aria-labelledby={`tab-${activeCategory.id}`}
-                initial={{ opacity: 0, y: 14 }}
+                id={`skill-panel-${activeCategory.id}`}
+                aria-labelledby={`skill-tab-${activeCategory.id}`}
+                initial={reduceMotion ? false : { opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.34, ease: CINEMATIC_EASE }}
-                className="relative"
+                exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
+                transition={{
+                  duration: 0.26,
+                  ease: CINEMATIC_EASE,
+                }}
               >
-                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-hairline">
-                  <div className="flex items-start gap-4">
-                    <div className="inline-flex items-center justify-center w-11 h-11 rounded-2xl bg-surface border border-accent/25 text-accent shrink-0">
-                      <ActiveIcon className="w-5 h-5" aria-hidden="true" />
-                    </div>
-                    <div>
-                      <p className="text-[11px] uppercase tracking-[0.22em] text-accent">
-                        Category {activeCategory.index}
-                      </p>
-                      <h3 className="mt-1 font-editorial-display text-3xl sm:text-4xl uppercase text-ink tracking-tight">
-                        {activeCategory.label}
-                      </h3>
-                    </div>
+                {/* Active category header */}
+                <div className="pb-7 border-b border-hairline">
+                  <div className="flex items-center gap-3 text-xs tracking-[0.14em] uppercase">
+                    <span className="text-accent font-medium tabular-nums">
+                      {activeCategory.index}
+                    </span>
+                    <span aria-hidden="true" className="h-px w-5 bg-hairline-strong" />
+                    <span className="text-muted font-medium">
+                      {activeCategory.label}
+                    </span>
                   </div>
-                  <p className="text-sm text-muted max-w-sm leading-relaxed">
+                  <h3 className="mt-3 font-sans text-[clamp(1.75rem,3vw,2.45rem)] font-semibold tracking-[-0.025em] text-ink leading-[1.12]">
+                    {activeCategory.editorialHeading}
+                  </h3>
+                  <p className="mt-2.5 text-[15px] sm:text-base text-muted leading-[1.65] max-w-2xl">
                     {activeCategory.summary}
                   </p>
                 </div>
 
-                <ul className="divide-y divide-hairline mt-2">
+                {/* Adaptive zero-orphan large-logo exhibition grid */}
+                <div className={cn("mt-7 grid gap-4", getGridClass(itemCount))}>
                   {activeCategory.items.map((skill, idx) => (
-                    <motion.li
+                    <motion.div
                       key={skill.name}
-                      initial={{ opacity: 0, x: -8 }}
-                      animate={{ opacity: 1, x: 0 }}
+                      initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
                       transition={{
-                        duration: 0.32,
-                        delay: idx * 0.05,
+                        duration: 0.28,
+                        delay: reduceMotion ? 0 : idx * 0.04,
                         ease: CINEMATIC_EASE,
                       }}
-                      className="group py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-6"
+                      className={cn(
+                        "group min-w-0 flex flex-col justify-between gap-6 rounded-lg bg-charcoal/45 hover:bg-card/65 border border-hairline hover:border-hairline-strong p-5 sm:p-7 transition-colors duration-200",
+                        getItemSpanClass(itemCount, idx)
+                      )}
                     >
-                      <div className="flex items-baseline gap-4">
-                        <span className="inline-block w-6 shrink-0 tabular-nums text-[11px] font-medium tracking-[0.2em] text-subtle group-hover:text-accent transition-colors">
-                          0{idx + 1}
-                        </span>
-                        <span className="text-xl sm:text-2xl font-medium tracking-tight text-ink group-hover:translate-x-1 transition-transform duration-300">
-                          {skill.name}
-                        </span>
+                      {/* Bare authentic brand SVG / capability icon (38–44px visual weight, no badge circle) */}
+                      <div className="w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-start transition-transform duration-200 group-hover:scale-105 origin-left">
+                        <TechLogo
+                          iconKey={skill.iconKey}
+                          className="w-10 h-10 sm:w-11 sm:h-11"
+                        />
                       </div>
 
-                      <div className="flex items-center justify-between sm:justify-end gap-4 pl-8 sm:pl-0">
-                        <span className="text-xs sm:text-sm text-muted">
+                      <div>
+                        <h4 className="text-base sm:text-[18px] font-semibold text-ink tracking-[-0.015em] group-hover:text-accent transition-colors duration-200">
+                          {skill.name}
+                        </h4>
+                        <p className="mt-2 text-sm text-muted leading-[1.6]">
                           {skill.context}
-                        </span>
-                        <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] uppercase tracking-[0.16em] font-medium border border-hairline text-accent bg-surface/80 shrink-0">
-                          {skill.discipline}
-                        </span>
+                        </p>
                       </div>
-                    </motion.li>
+                    </motion.div>
                   ))}
-                </ul>
+                </div>
+
+                {/* Clean editorial project links (no rounded pill badges) */}
+                {relatedProjects.length > 0 && (
+                  <div className="mt-9 pt-6 border-t border-hairline">
+                    <p className="text-[11px] uppercase tracking-[0.18em] text-subtle font-medium mb-4">
+                      Applied in
+                    </p>
+                    <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
+                      {relatedProjects.map((project) => (
+                        <Link
+                          key={project.id}
+                          href={`/projects/${project.id}`}
+                          className="group inline-flex items-baseline gap-2.5 text-sm sm:text-[15px] font-medium text-ink hover:text-accent transition-colors duration-200 border-b border-hairline hover:border-accent pb-1 focus-visible:outline-accent"
+                        >
+                          <span className="text-[11px] text-accent tabular-nums">
+                            {project.index}
+                          </span>
+                          <span>{project.title}</span>
+                          <ArrowUpRight
+                            className="w-3.5 h-3.5 text-accent self-center transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                            aria-hidden="true"
+                          />
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </motion.div>
             </AnimatePresence>
-          </div>
-
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 text-xs text-muted">
-            <p>
-              {activeCategory.items.length}{" "}
-              {activeCategory.items.length === 1 ? "technology" : "technologies"}{" "}
-              in <span className="text-ink">{activeCategory.label}</span>
-            </p>
-            <a
-              href={PORTFOLIO_DATA.contact.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-ink/85 hover:text-accent transition-colors"
-            >
-              <span>View GitHub profile</span>
-              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-            </a>
           </div>
         </div>
       </div>

@@ -3,45 +3,86 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { motion } from "framer-motion";
 import { ArrowDown, ArrowUpRight, MapPin } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
-import { MagneticButton } from "@/components/ui/MagneticButton";
-import { CINEMATIC_EASE, prefersReducedMotion } from "@/lib/motion";
+import { prefersReducedMotion } from "@/lib/motion";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const ambientRef = useRef<HTMLDivElement>(null);
   const wordmarkParallaxRef = useRef<HTMLDivElement>(null);
   const wordmarkIntroRef = useRef<HTMLDivElement>(null);
+  const copyScrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const sectionEl = sectionRef.current;
-    const parallaxEl = wordmarkParallaxRef.current;
-    const introEl = wordmarkIntroRef.current;
-    if (!sectionEl || !parallaxEl || !introEl || prefersReducedMotion()) return;
+    const ambientEl = ambientRef.current;
+    const wordmarkParallaxEl = wordmarkParallaxRef.current;
+    const wordmarkIntroEl = wordmarkIntroRef.current;
+    const copyScrollEl = copyScrollRef.current;
+    if (!sectionEl || !wordmarkParallaxEl || !wordmarkIntroEl || !copyScrollEl) {
+      return;
+    }
+
+    if (prefersReducedMotion()) return;
 
     const ctx = gsap.context(() => {
-      gsap.fromTo(
-        introEl,
-        { opacity: 0, y: 34, scale: 0.96 },
-        {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          duration: 0.95,
-          delay: 0.08,
-          ease: "power3.out",
-        }
-      );
+      // Coordinated editorial entrance timeline using gsap.from() so content
+      // stays readable in SSR/no-JS environments and never blocks interaction.
+      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
 
+      if (ambientEl) {
+        tl.from(ambientEl, { opacity: 0.2, duration: 0.55 }, 0);
+      }
+
+      // Controlled clip-path reveal on oversized MEGHANA typography
+      tl.from(
+        wordmarkIntroEl,
+        {
+          clipPath: "inset(0% 0% 100% 0%)",
+          y: 28,
+          duration: 0.85,
+          ease: "power4.out",
+          clearProps: "clipPath",
+        },
+        0.16
+      )
+        .from(
+          "[data-hero-meta]",
+          { opacity: 0, y: 8, duration: 0.45 },
+          0.34
+        )
+        .from(
+          "[data-hero-line]",
+          {
+            opacity: 0,
+            y: 20,
+            duration: 0.62,
+            stagger: 0.1,
+          },
+          0.52
+        )
+        .from(
+          "[data-hero-desc]",
+          { opacity: 0, y: 14, duration: 0.58 },
+          0.68
+        )
+        .from(
+          "[data-hero-action]",
+          { opacity: 0, y: 12, duration: 0.48, stagger: 0.08 },
+          0.84
+        );
+
+      // Differential scroll-driven Hero -> About transition
+      // Outer wrappers only so entrance transforms never conflict with ScrollTrigger.
       gsap.fromTo(
-        parallaxEl,
+        wordmarkParallaxEl,
         { yPercent: 0, opacity: 1 },
         {
-          yPercent: -20,
-          opacity: 0.16,
+          yPercent: -24,
+          opacity: 0.1,
           ease: "none",
           scrollTrigger: {
             trigger: sectionEl,
@@ -52,17 +93,34 @@ export function HeroSection() {
           },
         }
       );
+
+      gsap.fromTo(
+        copyScrollEl,
+        { yPercent: 0, opacity: 1 },
+        {
+          yPercent: -14,
+          opacity: 0,
+          ease: "none",
+          scrollTrigger: {
+            trigger: sectionEl,
+            start: "top top",
+            end: "75% top",
+            scrub: 0.5,
+            invalidateOnRefresh: true,
+          },
+        }
+      );
     }, sectionRef);
 
     return () => ctx.revert();
   }, []);
 
-  const scrollToProjects = (e: React.MouseEvent<HTMLElement>) => {
-    e.preventDefault();
-    const target = document.getElementById("projects");
+  const scrollToTarget = (id: string) => {
+    const target = document.getElementById(id);
     if (!target) return;
+    const offset = id === "projects" ? 0 : -24;
     if (window.__lenis) {
-      window.__lenis.scrollTo(target, { duration: 1.2 });
+      window.__lenis.scrollTo(target, { offset, duration: 1.08 });
     } else {
       target.scrollIntoView({ behavior: "smooth" });
     }
@@ -73,53 +131,43 @@ export function HeroSection() {
       ref={sectionRef}
       id="hero"
       aria-label="Introduction"
-      className="relative min-h-[100svh] w-full flex flex-col justify-between pt-24 pb-8 sm:pb-10 lg:pb-12 px-5 sm:px-8 lg:px-12"
+      className="relative min-h-[100svh] w-full flex flex-col justify-between pt-20 sm:pt-22 pb-7 sm:pb-8 lg:pb-9 px-5 sm:px-8 lg:px-12"
     >
-      {/* Subtle layered lavender atmospheric lighting over charcoal */}
+      {/* Subtle layered charcoal-to-lavender ambient backdrop (separates dark blazer from #101014) */}
       <div
+        ref={ambientRef}
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0"
         style={{
           background:
-            "radial-gradient(ellipse 68% 55% at 50% 34%, rgba(169, 155, 203, 0.12) 0%, rgba(28, 25, 40, 0.42) 44%, rgba(17, 17, 22, 0) 78%), radial-gradient(ellipse 40% 36% at 18% 82%, rgba(169, 155, 203, 0.06) 0%, transparent 72%)",
+            "radial-gradient(ellipse 64% 52% at 50% 36%, rgba(180, 164, 213, 0.12) 0%, rgba(35, 33, 45, 0.42) 42%, rgba(16, 16, 20, 0) 78%)",
         }}
       />
 
-      {/* Top coordinate row */}
-      <div className="relative z-[20] mx-auto w-full max-w-[1440px] flex items-center justify-between text-[11px] uppercase tracking-[0.22em] text-muted/90">
-        <motion.span
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.5, ease: CINEMATIC_EASE }}
-          className="inline-flex items-center gap-2"
-        >
-          <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-          {PORTFOLIO_DATA.identity.fullName}
-        </motion.span>
-        <motion.span
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.58, ease: CINEMATIC_EASE }}
-          className="hidden sm:inline-flex items-center gap-1.5"
+      {/* Minimal location metadata (top-right, no repetitive name label) */}
+      <div className="relative z-[20] mx-auto w-full max-w-[1440px] flex items-center justify-end text-[11px] uppercase tracking-[0.22em] text-muted">
+        <span
+          data-hero-meta
+          className="inline-flex items-center gap-1.5"
         >
           <MapPin className="w-3 h-3 text-accent" aria-hidden="true" />
           {PORTFOLIO_DATA.identity.location}
-        </motion.span>
+        </span>
       </div>
 
-      {/* Oversized MEGHANA display wordmark behind character (z-5) */}
+      {/* Oversized MEGHANA editorial wordmark behind the central character (z-5) */}
       <div
         ref={wordmarkParallaxRef}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-[14%] sm:top-[13%] lg:top-[15%] z-[5] flex items-center justify-center px-3 select-none will-change-transform"
+        className="pointer-events-none absolute inset-x-0 top-[13svh] sm:top-[12svh] lg:top-[13svh] z-[5] flex items-center justify-center px-2 sm:px-4 select-none will-change-transform"
       >
-        <div ref={wordmarkIntroRef} className="will-change-transform">
+        <div ref={wordmarkIntroRef}>
           <p
-            className="font-editorial-display text-center uppercase tracking-[-0.02em] leading-[0.84]"
+            className="font-editorial-display text-center uppercase tracking-[-0.025em] leading-[0.86]"
             style={{
-              fontSize: "clamp(4.8rem, 20.5vw, 20.5rem)",
+              fontSize: "clamp(3.65rem, min(20.5vw, 31svh), 15rem)",
               background:
-                "linear-gradient(180deg, #F5F3FA 0%, #F5F3FA 56%, rgba(169, 155, 203, 0.58) 100%)",
+                "linear-gradient(180deg, #F3F0F7 0%, #F3F0F7 52%, rgba(180, 164, 213, 0.56) 100%)",
               WebkitBackgroundClip: "text",
               WebkitTextFillColor: "transparent",
             }}
@@ -129,125 +177,129 @@ export function HeroSection() {
         </div>
       </div>
 
-      {/* Mobile / Tablet dedicated in-flow portrait (< lg) overlapping MEGHANA */}
-      <div className="relative z-[10] lg:hidden flex justify-center items-end mt-4 -mb-10 sm:-mb-12">
+      {/* Mobile / Tablet dedicated in-flow portrait (< lg) */}
+      <div className="relative z-[10] lg:hidden flex justify-center items-end mt-2 mb-2 sm:mb-0">
         <div
           className="relative flex justify-center"
           style={{
-            height: "clamp(300px, 50svh, 500px)",
+            height: "clamp(255px, 38svh, 450px)",
             aspectRatio: "941 / 1671",
           }}
         >
           <div
             aria-hidden="true"
-            className="absolute inset-0 -inset-x-10 rounded-full -z-10"
+            className="pointer-events-none absolute inset-0 -inset-x-10 rounded-full -z-10"
             style={{
               background:
-                "radial-gradient(ellipse at 54% 36%, rgba(169, 155, 203, 0.16) 0%, rgba(41, 37, 54, 0.25) 48%, transparent 74%)",
+                "radial-gradient(ellipse at 52% 38%, rgba(180, 164, 213, 0.16) 0%, rgba(35, 33, 45, 0.28) 46%, transparent 74%)",
               filter: "blur(30px)",
             }}
           />
-          <motion.img
-            src="/character-cutout-v5.webp"
+          {/* Natural contact shadow beneath sneakers on mobile/tablet */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-[1.8%] left-1/2 -translate-x-1/2 w-[56%] h-4 rounded-[100%] -z-10"
+            style={{
+              background:
+                "radial-gradient(ellipse at center, rgba(6, 5, 10, 0.82) 0%, rgba(16, 16, 20, 0.36) 55%, transparent 100%)",
+              filter: "blur(5px)",
+            }}
+          />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/character-cutout-v6.webp"
             alt="Portrait of Meghana N"
             width={941}
             height={1671}
-            initial={{ opacity: 0, y: 20, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.85, delay: 0.22, ease: CINEMATIC_EASE }}
+            fetchPriority="high"
             className="w-full h-full object-contain object-bottom select-none"
-            style={{
-              WebkitMaskImage:
-                "linear-gradient(to bottom, #000 72%, transparent 100%)",
-              maskImage:
-                "linear-gradient(to bottom, #000 72%, transparent 100%)",
-            }}
           />
         </div>
       </div>
 
-      {/* Natural first-person hero copy & CTAs (z-20) */}
-      <div className="relative z-[20] mx-auto w-full max-w-[1440px] flex flex-col lg:flex-row lg:items-end justify-between gap-8 pt-6 lg:pt-0">
-        {/* Left column */}
-        <div className="max-w-lg lg:max-w-[30rem]">
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.42, ease: CINEMATIC_EASE }}
-            className="text-xs font-medium tracking-[0.14em] uppercase text-accent mb-3"
+      {/* Lower editorial row: statement + bio + CTAs (left) and interactive scroll cue (right) */}
+      <div
+        ref={copyScrollRef}
+        className="relative z-[20] mx-auto w-full max-w-[1440px] flex flex-col lg:flex-row lg:items-end justify-between gap-8 pt-4 lg:pt-0 will-change-transform"
+      >
+        <div className="max-w-lg lg:max-w-[26rem] xl:max-w-[28.5rem]">
+          <p
+            data-hero-meta
+            className="text-[10.5px] sm:text-[11px] font-medium tracking-[0.16em] uppercase text-accent mb-3.5"
           >
             {PORTFOLIO_DATA.identity.heroIdentity}
-          </motion.p>
+          </p>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.72, delay: 0.52, ease: CINEMATIC_EASE }}
-            className="font-sans text-[clamp(2rem,3.8vw,3.1rem)] font-semibold tracking-[-0.03em] leading-[1.08] text-ink"
-          >
-            Hi, I&apos;m{" "}
-            <span className="font-expressive text-ink font-bold">
-              Meghana.
+          <h1 className="text-[clamp(2rem,3.1vw,2.85rem)] tracking-[-0.025em] leading-[1.12]">
+            <span
+              data-hero-line
+              className="block font-sans font-semibold text-ink"
+            >
+              Designed to feel.
             </span>
-          </motion.h1>
+            <span
+              data-hero-line
+              className="block font-expressive text-accent mt-0.5"
+            >
+              Built to work.
+            </span>
+          </h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.62, ease: CINEMATIC_EASE }}
-            className="mt-4 text-sm sm:text-[15px] leading-relaxed text-muted max-w-[27rem]"
+          <p
+            data-hero-desc
+            className="mt-3.5 text-sm sm:text-[15px] leading-[1.66] text-ink/82 max-w-[25.5rem] xl:max-w-[27rem]"
           >
             {PORTFOLIO_DATA.identity.heroDescription}
-          </motion.p>
+          </p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.74, ease: CINEMATIC_EASE }}
-            className="mt-6 flex flex-wrap items-center gap-3"
-          >
-            <MagneticButton
+          <div className="mt-5 sm:mt-6 flex flex-wrap items-center gap-3">
+            <a
+              data-hero-action
               href="#projects"
-              onClick={scrollToProjects}
-              className="px-6 py-3 rounded-full bg-accent hover:bg-accent-hover text-charcoal text-sm font-semibold tracking-wide shadow-[0_10px_28px_rgba(169,155,203,0.18)]"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToTarget("projects");
+              }}
+              className="group inline-flex items-center justify-center gap-2 h-11 px-5 sm:px-6 rounded-full bg-accent hover:bg-accent-hover text-charcoal text-sm font-semibold tracking-[0.01em] transition-all duration-200 active:scale-[0.98]"
             >
               <span>Explore my work</span>
-              <ArrowDown className="w-4 h-4" aria-hidden="true" />
-            </MagneticButton>
+              <ArrowDown
+                className="w-4 h-4 transition-transform duration-200 group-hover:translate-y-0.5"
+                aria-hidden="true"
+              />
+            </a>
 
-            <MagneticButton
+            <a
+              data-hero-action
               href={PORTFOLIO_DATA.contact.resumePath}
-              download="Meghana-N-Resume.pdf"
-              className="px-6 py-3 rounded-full border border-hairline hover:border-accent/45 bg-surface/65 backdrop-blur-md text-ink text-sm font-medium tracking-wide hover:bg-card/80"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="View Meghana N's résumé (opens PDF)"
+              className="group inline-flex items-center justify-center gap-2 h-11 px-5 sm:px-6 rounded-full border border-hairline hover:border-hairline-strong bg-surface/75 hover:bg-card/85 text-ink text-sm font-medium tracking-[0.01em] transition-all duration-200 active:scale-[0.98]"
             >
               <span>View résumé</span>
-              <ArrowUpRight className="w-4 h-4 text-accent" aria-hidden="true" />
-            </MagneticButton>
-          </motion.div>
+              <ArrowUpRight
+                className="w-4 h-4 text-accent transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
+            </a>
+          </div>
         </div>
 
-        {/* Right column cue (desktop) */}
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.84, ease: CINEMATIC_EASE }}
-          className="hidden lg:flex flex-col items-end text-right gap-3 max-w-[16rem]"
+        {/* Interactive minimal scroll indicator */}
+        <button
+          data-hero-action
+          type="button"
+          onClick={() => scrollToTarget("about")}
+          aria-label="Scroll to explore About section"
+          className="hidden lg:inline-flex items-center gap-2.5 text-[11px] uppercase tracking-[0.22em] text-muted hover:text-ink transition-colors duration-200 pb-2 cursor-pointer group"
         >
-          <p className="text-xs leading-relaxed text-muted">
-            B.E. Computer Science &amp; Engineering undergraduate based in{" "}
-            {PORTFOLIO_DATA.identity.location}.
-          </p>
-          <div className="inline-flex items-center gap-2.5 text-[11px] uppercase tracking-[0.22em] text-muted">
-            <span>Scroll to explore</span>
-            <motion.span
-              animate={{ y: [0, 5, 0] }}
-              transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-              className="inline-flex text-accent"
-            >
-              <ArrowDown className="w-3.5 h-3.5" aria-hidden="true" />
-            </motion.span>
-          </div>
-        </motion.div>
+          <span>Scroll to explore</span>
+          <ArrowDown
+            className="w-3.5 h-3.5 text-accent transition-transform duration-200 group-hover:translate-y-1"
+            aria-hidden="true"
+          />
+        </button>
       </div>
     </section>
   );

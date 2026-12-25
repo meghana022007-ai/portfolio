@@ -25,16 +25,24 @@ const fraunces = Fraunces({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#111116",
+  themeColor: "#101014",
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://portfolio-beige-three-7gh9o4foe1.vercel.app"),
   title: "Meghana N — Developer, Designer & Security Enthusiast",
   description:
-    "Hi, I'm Meghana. I'm a Computer Science undergraduate passionate about frontend development, UI/UX design and application security.",
+    "Computer Science undergraduate exploring frontend development, UI/UX design and application security. Discover my projects, professional experience and technical expertise.",
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
   keywords: [
     "Meghana N",
     "Frontend Developer",
@@ -47,7 +55,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Meghana N" }],
   openGraph: {
-    title: "Meghana N — Developer. Designer. Security enthusiast.",
+    title: "Meghana N — Frontend Developer · UI/UX Designer · Cybersecurity",
     description:
       "I'm a Computer Science undergraduate passionate about frontend development, UI/UX design and application security.",
     type: "website",
@@ -56,7 +64,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Meghana N — Developer. Designer. Security enthusiast.",
+    title: "Meghana N — Frontend Developer · UI/UX Designer · Cybersecurity",
     description:
       "I enjoy building digital experiences that are intuitive, accessible and secure.",
   },

@@ -20,11 +20,13 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
       return;
     }
 
+    let cancelled = false;
+
     const lenis = new Lenis({
-      duration: 1.12,
+      duration: 1.05,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      touchMultiplier: 1.4,
+      touchMultiplier: 1.3,
       wheelMultiplier: 0.95,
     });
 
@@ -40,11 +42,35 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
 
-    // Refresh ScrollTrigger once fonts & images stabilize
-    const timer = window.setTimeout(() => ScrollTrigger.refresh(), 300);
+    // Debounced ScrollTrigger refresh on resize, initial settle, bfcache restore and fonts ready
+    let resizeTimer: number | undefined;
+    const handleResize = () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        if (!cancelled) ScrollTrigger.refresh();
+      }, 160);
+    };
+
+    const handlePageShow = () => {
+      if (!cancelled) ScrollTrigger.refresh();
+    };
+
+    const refreshTimer = window.setTimeout(() => {
+      if (!cancelled) ScrollTrigger.refresh();
+    }, 280);
+
+    window.addEventListener("resize", handleResize, { passive: true });
+    window.addEventListener("pageshow", handlePageShow);
+    document.fonts?.ready.then(() => {
+      if (!cancelled) ScrollTrigger.refresh();
+    });
 
     return () => {
-      window.clearTimeout(timer);
+      cancelled = true;
+      window.clearTimeout(refreshTimer);
+      window.clearTimeout(resizeTimer);
+      window.removeEventListener("resize", handleResize);
+      window.removeEventListener("pageshow", handlePageShow);
       lenis.off("scroll", handleScroll);
       gsap.ticker.remove(tick);
       lenis.destroy();

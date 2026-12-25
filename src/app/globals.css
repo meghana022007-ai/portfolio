@@ -1,17 +1,20 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-charcoal: #111116;
-  --color-surface: #1c1928;
-  --color-card: #292536;
-  --color-accent: #a99bcb;
-  --color-accent-hover: #bdb1db;
-  --color-accent-soft: #2e2842;
-  --color-ink: #f5f3fa;
-  --color-muted: #b5b0c2;
-  --color-subtle: #898299;
-  --color-hairline: rgba(169, 155, 203, 0.15);
+  /* Semantic Colour Tokens — Phase 01 */
+  --color-charcoal: #101014;
+  --color-surface: #18171f;
+  --color-card: #23212d;
+  --color-accent: #b4a4d5;
+  --color-accent-hover: #c8bae4;
+  --color-accent-soft: #282436;
+  --color-ink: #f3f0f7;
+  --color-muted: #a5a1af;
+  --color-subtle: #8b8697;
+  --color-hairline: rgba(180, 164, 213, 0.12);
+  --color-hairline-strong: rgba(180, 164, 213, 0.35);
 
+  /* Typography Families */
   --font-display: var(--font-anton), "Anton", Impact, sans-serif;
   --font-sans: var(--font-inter-tight), "Inter Tight", system-ui, sans-serif;
   --font-serif: var(--font-fraunces), "Fraunces", Georgia, serif;
@@ -19,14 +22,52 @@
 
 :root {
   color-scheme: dark;
-  --bg-primary: #111116;
-  --bg-secondary: #1c1928;
-  --bg-card: #292536;
-  --accent-primary: #a99bcb;
-  --text-primary: #f5f3fa;
-  --text-secondary: #b5b0c2;
-  --border-subtle: rgba(169, 155, 203, 0.15);
-  --glow-ambient: rgba(169, 155, 203, 0.12);
+
+  /* Colour Palette */
+  --bg-primary: #101014;
+  --bg-secondary: #18171f;
+  --bg-elevated: #23212d;
+  --accent-primary: #b4a4d5;
+  --accent-hover: #c8bae4;
+  --text-primary: #f3f0f7;
+  --text-secondary: #a5a1af;
+  --text-tertiary: #8b8697;
+  --border-subtle: rgba(180, 164, 213, 0.12);
+  --border-interactive: rgba(180, 164, 213, 0.35);
+  --glow-ambient: rgba(180, 164, 213, 0.1);
+
+  /* Responsive Typography Scale (clamp) */
+  --text-hero: clamp(4.5rem, min(20vw, 31svh), 15rem);
+  --text-display: clamp(2.5rem, 5.2vw, 5.5rem);
+  --text-heading: clamp(1.75rem, 3vw, 3rem);
+  --text-project: clamp(1.9rem, 3.2vw, 3.25rem);
+  --text-body: clamp(1rem, 0.96rem + 0.18vw, 1.125rem);
+  --text-support: clamp(0.875rem, 0.85rem + 0.12vw, 1rem);
+  --text-meta: clamp(0.6875rem, 0.66rem + 0.08vw, 0.8125rem);
+
+  /* Spacing Scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+  --space-11: 160px;
+
+  /* Border Radius Tokens */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-pill: 9999px;
+
+  /* Layout */
+  --container-max: 1440px;
+  --nav-offset: 5.5rem;
 }
 
 html {
@@ -44,21 +85,26 @@ body {
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+section[id] {
+  scroll-margin-top: var(--nav-offset);
 }
 
 ::selection {
-  background-color: #a99bcb;
-  color: #111116;
+  background-color: var(--accent-primary);
+  color: var(--bg-primary);
 }
 
-/* Accessible focus ring */
+/* Accessible keyboard focus indicator */
 :focus-visible {
-  outline: 2px solid #a99bcb;
+  outline: 2px solid var(--accent-primary);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
 }
 
-/* Lenis recommended styles */
+/* Lenis smooth scroll base */
 html.lenis,
 html.lenis body {
   height: auto;
@@ -76,30 +122,47 @@ html.lenis body {
   overflow: clip;
 }
 
-/* Seamless edge masking helpers */
-.character-mask-hero {
-  -webkit-mask-image:
-    radial-gradient(ellipse 76% 88% at 50% 48%, #000 58%, rgba(0, 0, 0, 0.85) 74%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, #000 7%, #000 84%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    radial-gradient(ellipse 76% 88% at 50% 48%, #000 58%, rgba(0, 0, 0, 0.85) 74%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, #000 7%, #000 84%, transparent 100%);
-  mask-composite: intersect;
+/* Global Layout System (4-col mobile / 8-col tablet / 12-col desktop) */
+.site-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
 }
 
-.character-mask-full {
-  -webkit-mask-image:
-    radial-gradient(ellipse 78% 92% at 50% 50%, #000 62%, rgba(0, 0, 0, 0.88) 78%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, #000 6%, #000 94%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    radial-gradient(ellipse 78% 92% at 50% 50%, #000 62%, rgba(0, 0, 0, 0.88) 78%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, #000 6%, #000 94%, transparent 100%);
-  mask-composite: intersect;
+@media (min-width: 640px) {
+  .site-container {
+    padding-inline: 2rem;
+  }
 }
 
-/* Display typography helpers */
+@media (min-width: 1024px) {
+  .site-container {
+    padding-inline: 3rem;
+  }
+}
+
+.editorial-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+@media (min-width: 768px) {
+  .editorial-grid {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+}
+
+@media (min-width: 1024px) {
+  .editorial-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+}
+
+/* Typography helpers */
 .font-editorial-display {
   font-family: var(--font-anton), "Anton", Impact, sans-serif;
   letter-spacing: -0.015em;
@@ -112,12 +175,12 @@ html.lenis body {
   font-weight: 700;
 }
 
-/* Subtle charcoal glass card surface */
+/* Restrained elevated surface (minimal blur, clean hairline border) */
 .glass-panel {
-  background: rgba(41, 37, 54, 0.68);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(169, 155, 203, 0.15);
+  background: rgba(24, 23, 31, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border-subtle);
 }
 
 /* Subtle CSS film grain texture */
@@ -132,6 +195,21 @@ html.lenis body {
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+@keyframes caseStudyEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-case-study-enter {
+  animation: caseStudyEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {

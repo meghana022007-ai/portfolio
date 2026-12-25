@@ -1,7 +1,8 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "Meghana N — Developer. Designer. Security enthusiast.";
+export const alt =
+  "Meghana N — Designed to feel. Built to work. Development · Design · Security";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -17,8 +18,8 @@ export default function OpenGraphImage() {
           justifyContent: "space-between",
           padding: "72px 84px",
           background:
-            "radial-gradient(circle at 75% 35%, #292536 0%, #1C1928 48%, #111116 86%)",
-          color: "#F5F3FA",
+            "radial-gradient(circle at 75% 35%, #23212D 0%, #18171F 48%, #101014 86%)",
+          color: "#F3F0F7",
           fontFamily: "sans-serif",
         }}
       >
@@ -27,13 +28,15 @@ export default function OpenGraphImage() {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            fontSize: 20,
-            letterSpacing: "0.22em",
+            fontSize: 22,
+            letterSpacing: "0.18em",
             textTransform: "uppercase",
-            color: "#B5B0C2",
+            color: "#A5A1AF",
           }}
         >
-          <span>Hi, I&apos;m Meghana.</span>
+          <span style={{ color: "#F3F0F7", fontWeight: 800 }}>
+            MN<span style={{ color: "#B4A4D5" }}>.</span>
+          </span>
           <span>Chennai, India</span>
         </div>
 
@@ -44,7 +47,7 @@ export default function OpenGraphImage() {
               fontWeight: 900,
               letterSpacing: "-0.03em",
               lineHeight: 0.9,
-              color: "#F5F3FA",
+              color: "#F3F0F7",
             }}
           >
             MEGHANA
@@ -53,10 +56,10 @@ export default function OpenGraphImage() {
             style={{
               fontSize: 34,
               fontStyle: "italic",
-              color: "#A99BCB",
+              color: "#B4A4D5",
             }}
           >
-            Developer. Designer. Security enthusiast.
+            Designed to feel. Built to work.
           </div>
         </div>
 
@@ -65,16 +68,18 @@ export default function OpenGraphImage() {
             display: "flex",
             gap: "24px",
             fontSize: 20,
-            color: "#B5B0C2",
-            borderTop: "1px solid rgba(169,155,203,0.22)",
+            letterSpacing: "0.14em",
+            textTransform: "uppercase",
+            color: "#A5A1AF",
+            borderTop: "1px solid rgba(180,164,213,0.18)",
             paddingTop: "24px",
           }}
         >
-          <span>Frontend Development</span>
-          <span style={{ color: "#A99BCB" }}>/</span>
-          <span>UI/UX Design</span>
-          <span style={{ color: "#A99BCB" }}>/</span>
-          <span>Application Security</span>
+          <span>Development</span>
+          <span style={{ color: "#B4A4D5" }}>&middot;</span>
+          <span>Design</span>
+          <span style={{ color: "#B4A4D5" }}>&middot;</span>
+          <span>Security</span>
         </div>
       </div>
     ),

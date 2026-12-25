@@ -1,58 +1,116 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 import { cn } from "@/lib/cn";
-import { CINEMATIC_EASE } from "@/lib/motion";
+import { CINEMATIC_EASE, MOTION_DURATION, SNAP_SPRING } from "@/lib/motion";
 
 export function Navbar() {
   const [activeId, setActiveId] = useState<string>("hero");
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 40);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    const orderedIds = [
+      "hero",
+      "about",
+      "skills",
+      "projects",
+      "experience",
+      "education",
+      "contact",
+    ];
 
-  useEffect(() => {
-    const sectionIds = ["hero", ...PORTFOLIO_DATA.navItems.map((i) => i.id)];
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target.id) {
-          setActiveId(visible[0].target.id);
+    let rafId = 0;
+
+    const updateActive = () => {
+      rafId = 0;
+      const y = window.scrollY;
+      setScrolled(y > 40);
+
+      const anchor = window.innerHeight * 0.35;
+      let current = "hero";
+
+      for (const id of orderedIds) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const measureEl =
+          id === "projects"
+            ? ((el.querySelector(".pin-spacer") as HTMLElement | null) ?? el)
+            : el;
+        const rect = measureEl.getBoundingClientRect();
+        if (rect.top <= anchor) {
+          current = id === "education" ? "experience" : id;
         }
-      },
-      { rootMargin: "-35% 0px -45% 0px", threshold: [0.1, 0.35, 0.6] }
-    );
+      }
 
-    sectionIds.forEach((id) => {
-      const node = document.getElementById(id);
-      if (node) observer.observe(node);
-    });
+      if (
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 80
+      ) {
+        current = "contact";
+      }
 
-    return () => observer.disconnect();
+      setActiveId(current);
+    };
+
+    const scheduleUpdate = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateActive);
+      }
+    };
+
+    updateActive();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate, { passive: true });
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+    };
   }, []);
+
+  // Mobile menu keyboard handling, body scroll lock, Lenis pause & focus restoration
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    window.__lenis?.stop();
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeBtnRef.current?.focus();
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMenuOpen(false);
+        triggerRef.current?.focus();
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.__lenis?.start();
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [menuOpen]);
+
+  const closeMenu = () => {
+    setMenuOpen(false);
+    triggerRef.current?.focus();
+  };
 
   const scrollToSection = (id: string) => {
     setMenuOpen(false);
     const target = document.getElementById(id);
     if (!target) return;
 
+    const offset = id === "hero" || id === "projects" ? 0 : -24;
     if (window.__lenis) {
-      window.__lenis.scrollTo(target, {
-        offset: id === "hero" || id === "projects" ? 0 : -16,
-        duration: 1.15,
-      });
+      window.__lenis.scrollTo(target, { offset, duration: 1.05 });
     } else {
       target.scrollIntoView({ behavior: "smooth" });
     }
@@ -60,34 +118,33 @@ export function Navbar() {
 
   return (
     <>
-      <motion.header
-        initial={{ opacity: 0, y: -16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, delay: 0.65, ease: CINEMATIC_EASE }}
-        className="fixed top-0 inset-x-0 z-[40] pointer-events-none px-4 sm:px-6 lg:px-10 pt-4 sm:pt-5"
+      <header
+        className="fixed top-0 inset-x-0 z-[40] pointer-events-none px-4 sm:px-6 lg:px-10 pt-[max(0.875rem,env(safe-area-inset-top))] sm:pt-4"
       >
         <div
           className={cn(
-            "pointer-events-auto mx-auto max-w-[1440px] flex items-center justify-between rounded-full px-4 sm:px-5 h-12 sm:h-13 transition-all duration-500",
+            "pointer-events-auto mx-auto max-w-[1440px] flex items-center justify-between rounded-full px-4 sm:px-5 h-12 transition-all duration-300",
             scrolled
-              ? "bg-charcoal/92 backdrop-blur-xl border border-hairline shadow-[0_14px_44px_rgba(0,0,0,0.52)]"
-              : "bg-charcoal/60 backdrop-blur-md border border-hairline"
+              ? "bg-charcoal/92 backdrop-blur-md border border-hairline shadow-[0_10px_32px_rgba(0,0,0,0.45)]"
+              : "bg-charcoal/65 backdrop-blur-sm border border-hairline"
           )}
         >
-          {/* Wordmark */}
+          {/* Minimal MN. Monogram */}
           <a
             href="#hero"
             onClick={(e) => {
               e.preventDefault();
               scrollToSection("hero");
             }}
-            className="inline-flex items-center gap-2 group"
-            aria-label="Meghana N — back to top"
+            className="inline-flex items-baseline group py-1"
+            aria-label="MN. — Meghana N, back to top"
           >
-            <span className="font-editorial-display text-lg tracking-wider text-ink">
-              MEGHANA
+            <span className="font-editorial-display text-lg tracking-[0.06em] text-ink">
+              MN
             </span>
-            <span className="w-1.5 h-1.5 rounded-full bg-accent transition-transform duration-300 group-hover:scale-125" />
+            <span className="font-editorial-display text-lg text-accent transition-transform duration-200 group-hover:translate-x-[1px]">
+              .
+            </span>
           </a>
 
           {/* Desktop links */}
@@ -105,20 +162,17 @@ export function Navbar() {
                     e.preventDefault();
                     scrollToSection(item.id);
                   }}
+                  aria-current={isActive ? "location" : undefined}
                   className={cn(
-                    "relative px-3.5 py-1.5 text-[13px] font-medium tracking-wide rounded-full transition-colors duration-250 whitespace-nowrap",
+                    "relative px-3.5 py-1.5 text-[13px] font-medium tracking-[0.01em] rounded-full transition-colors duration-200 whitespace-nowrap",
                     isActive ? "text-ink" : "text-muted hover:text-ink"
                   )}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="nav-active-pill"
-                      transition={{
-                        type: "spring",
-                        stiffness: 380,
-                        damping: 32,
-                      }}
-                      className="absolute inset-0 rounded-full bg-accent/15 border border-accent/25 -z-10"
+                      transition={SNAP_SPRING}
+                      className="absolute inset-0 rounded-full bg-accent/14 border border-hairline-strong -z-10"
                     />
                   )}
                   {item.label}
@@ -132,18 +186,20 @@ export function Navbar() {
             <a
               href={PORTFOLIO_DATA.contact.resumePath}
               download="Meghana-N-Resume.pdf"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-accent hover:bg-accent-hover text-charcoal text-[12px] font-semibold tracking-wide transition-colors duration-250 whitespace-nowrap"
+              className="hidden sm:inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full bg-accent hover:bg-accent-hover text-charcoal text-[12px] font-semibold tracking-wide transition-colors duration-200 whitespace-nowrap"
             >
               <span>Résumé</span>
               <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
             </a>
 
             <button
+              ref={triggerRef}
               type="button"
               onClick={() => setMenuOpen((v) => !v)}
               aria-expanded={menuOpen}
+              aria-controls="mobile-nav-drawer"
               aria-label={menuOpen ? "Close menu" : "Open menu"}
-              className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border border-hairline text-ink hover:bg-accent/10 transition-colors cursor-pointer"
+              className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-hairline hover:border-hairline-strong text-ink hover:bg-surface transition-colors duration-200 cursor-pointer"
             >
               {menuOpen ? (
                 <X className="w-4 h-4" aria-hidden="true" />
@@ -153,49 +209,52 @@ export function Navbar() {
             </button>
           </div>
         </div>
-      </motion.header>
+      </header>
 
-      {/* Mobile Menu Drawer */}
+      {/* Mobile Navigation Drawer */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
+            id="mobile-nav-drawer"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-[45] bg-charcoal/96 backdrop-blur-xl lg:hidden flex flex-col justify-between p-6 pt-24 pb-10"
+            transition={{ duration: MOTION_DURATION.micro }}
+            className="fixed inset-0 z-[60] bg-charcoal/96 backdrop-blur-lg lg:hidden flex flex-col justify-between px-6 pt-[max(5.5rem,calc(env(safe-area-inset-top)+4.5rem))] pb-[max(2.25rem,env(safe-area-inset-bottom))] overflow-y-auto"
             role="dialog"
             aria-modal="true"
             aria-label="Mobile navigation menu"
           >
             <button
+              ref={closeBtnRef}
               type="button"
-              onClick={() => setMenuOpen(false)}
+              onClick={closeMenu}
               aria-label="Close navigation menu"
-              className="fixed top-5 right-5 inline-flex items-center justify-center w-10 h-10 rounded-full border border-hairline text-ink cursor-pointer"
+              className="fixed top-[max(1rem,env(safe-area-inset-top))] right-4 inline-flex items-center justify-center w-11 h-11 rounded-full border border-hairline-strong text-ink cursor-pointer"
             >
               <X className="w-5 h-5" aria-hidden="true" />
             </button>
 
-            <nav className="flex flex-col gap-3">
+            <nav className="flex flex-col gap-2" aria-label="Mobile navigation">
               {PORTFOLIO_DATA.navItems.map((item, idx) => (
                 <motion.a
                   key={item.id}
                   href={`#${item.id}`}
-                  initial={{ opacity: 0, x: -20 }}
+                  initial={{ opacity: 0, x: -16 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{
-                    duration: 0.4,
-                    delay: idx * 0.05,
+                    duration: MOTION_DURATION.component,
+                    delay: idx * 0.04,
                     ease: CINEMATIC_EASE,
                   }}
                   onClick={(e) => {
                     e.preventDefault();
                     scrollToSection(item.id);
                   }}
+                  aria-current={activeId === item.id ? "location" : undefined}
                   className={cn(
-                    "flex items-baseline gap-4 py-2 border-b border-hairline",
-                    activeId === item.id ? "text-ink" : "text-muted"
+                    "flex items-baseline gap-4 py-3 border-b border-hairline transition-colors",
+                    activeId === item.id ? "text-ink" : "text-muted hover:text-ink"
                   )}
                 >
                   <span className="text-xs tracking-[0.2em] text-accent">
@@ -211,8 +270,10 @@ export function Navbar() {
             <div className="flex flex-col gap-4">
               <a
                 href={PORTFOLIO_DATA.contact.resumePath}
-                download="Meghana-N-Resume.pdf"
-                className="inline-flex items-center justify-center gap-2 w-full py-3.5 rounded-full bg-accent hover:bg-accent-hover text-charcoal text-sm font-semibold tracking-wide transition-colors"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMenuOpen(false)}
+                className="inline-flex items-center justify-center gap-2 w-full h-12 rounded-full bg-accent hover:bg-accent-hover text-charcoal text-sm font-semibold tracking-wide transition-colors"
               >
                 <span>View résumé</span>
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
